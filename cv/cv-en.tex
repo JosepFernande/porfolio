@@ -1,0 +1,63 @@
+\documentclass[10pt]{article}
+\usepackage{cv-style}
+\usepackage[english]{babel}
+\hypersetup{pdftitle={Josep Fernández Ortega — Resume},pdfauthor={Josep Fernández Ortega},pdflang={en}}
+
+\begin{document}
+
+\cvheader{Josep Fernández Ortega}
+  {Full Stack Developer\sep Angular and NestJS\sep Frontend Architecture\sep Legacy Modernization}
+  {Puntarenas, Costa Rica\sep \href{mailto:fernandezjos98@gmail.com}{fernandezjos98@gmail.com}\sep 844-60212\\[1pt]
+   \href{https://josepfernandez.dev}{josepfernandez.dev}\sep
+   \href{https://github.com/JosepFernande}{github.com/JosepFernande}\sep
+   \href{https://www.linkedin.com/in/josep-fern\%C3\%A1ndez-a84174247/}{linkedin.com/in/josep-fernández}}
+
+\section{Professional summary}
+Full Stack Developer with 2+ years of experience building enterprise applications. Focused on \textbf{Angular}, legacy system modernization, and defining projects from the ground up, with experience in technical leadership, quality standards, and frontend architecture. I am building my own product with \textbf{NestJS, Prisma, and PostgreSQL}, and I apply AI to development with a process: specification first, adversarial review, and my own verification.
+
+\section{Professional experience}
+\entry{PeopleApps}{Frontend Developer}{Feb 2024 -- Present}
+\begin{itemize}
+  \item Build and maintain enterprise applications with Angular, Razor, and JavaScript, including functional and corrective improvements in critical modules of core systems.
+  \item Define frontend architecture, patterns, folder structure, and technical guidelines for new projects.
+  \item Served as technical lead for a team for a period: code quality, technical support, and best practices.
+  \item Migrated a legacy system (Razor + JavaScript) to modern Angular using Signals, OnPush, Lazy Loading, and zoneless.
+  \item Built an Angular admin panel for a .NET MAUI ecosystem (users and notifications) and role-based e-commerce modules with interactive maps.
+  \item Work with an internal multi-tenant Angular component library (three-layer design tokens and per-client theming).
+\end{itemize}
+\stack{Tech stack}{Angular, Razor, JavaScript, .NET MAUI, Signals, OnPush, Lazy Loading, Zoneless}
+
+\entry{Createc Solution S.A.}{Full Stack Developer}{Aug 2023 -- Jan 2024}
+\begin{itemize}
+  \item Platform for managing medical consultations and clinical examinations: business modules and contribution to technical design and architecture.
+  \item Modeled and maintained a relational MySQL database; migrations, Composer, and Eloquent ORM.
+\end{itemize}
+\stack{Tech stack}{Laravel, Livewire, JavaScript, MySQL, Composer, Eloquent ORM}
+
+\section{Own product}
+\entry{Adquira}{Multi-tenant B2B ordering platform}{In development}
+\begin{itemize}
+  \item Monorepo with Angular (standalone, Tailwind, Spartan UI) and NestJS with Prisma on PostgreSQL. Tenant resolved by subdomain, with admin, warehouse, agent, and client roles.
+  \item Order status history, append-only stock and commission ledgers, soft delete with an audit log.
+  \item Separate superadmin plane: its own JWT secret, tables, and cookie, argon2id hashing, rate limiting, and refresh-token reuse detection.
+  \item CI with GitHub Actions (lint, tests, design-token check, and build). Preparing the first client onboarding.
+\end{itemize}
+
+\section{AI applied to development}
+\begin{itemize}
+  \item Spec-driven development (brief, spec, plan, and tasks), with tasks that leave verifiable evidence, and TDD.
+  \item Adversarial review with two independent reviewers and cross-checked findings; chained PRs for reviewable changes.
+  \item Persistent memory across sessions, custom skills, and MCP servers. Principle: AI executes, I direct and verify.
+\end{itemize}
+
+\section{Education and certifications}
+\skillrow{Education}{Bachelor's degree in Business Informatics, University of Costa Rica (Golfito)\sep Technical Diploma in IT Support and High School Diploma, CTP Umberto Melloni Campanini}
+\skillrow{Certifications}{Product Owner (2025)\sep Scrum Master (2024)\sep Scrum Developer (2024)\sep Angular Junior (2024)\sep Scrum Fundamentals (2023)}
+
+\section{Technical skills}
+\skillrow{Frontend}{Angular, React, Next.js, JavaScript and TypeScript, Tailwind CSS, Razor, .NET MAUI}
+\skillrow{Backend}{NestJS, Laravel, .NET Core, Prisma, Eloquent ORM}
+\skillrow{Data}{PostgreSQL, MySQL, SQL Server}
+\skillrow{Practices}{Git, CI/CD, TDD, Scrum, Kanban}
+
+\end{document}
