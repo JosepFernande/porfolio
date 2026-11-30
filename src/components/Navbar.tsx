@@ -98,12 +98,13 @@ export default function Navbar() {
         <div className="max-w-300 mx-auto px-6 md:px-10 h-16 flex items-center justify-between gap-6">
           <Link
             href="/"
-            aria-label="Josep Fernández Ortega"
             className="flex items-baseline gap-2 text-gray-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <span aria-hidden="true" className="font-(family-name:--font-heading) text-3xl leading-none">
               JF<span className="text-primary">.</span>
             </span>
+            {/* Visible name from sm up; screen-reader-only below, so the link always has a name */}
+            <span className="sr-only sm:hidden">Josep Fernández Ortega</span>
             <span className="hidden sm:inline ed-label text-slate-600 dark:text-slate-300">
               Josep Fernández Ortega
             </span>

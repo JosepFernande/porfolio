@@ -20,7 +20,8 @@ export default function LanguageToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label={t("ariaLabel")}
+      // The accessible name must contain the visible text ("ES"): WCAG 2.5.3 Label in Name
+      aria-label={`${current.toUpperCase()}: ${t("ariaLabel")}`}
       className="flex items-center gap-1.5 px-2.5 py-2 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-800/60 text-slate-600 dark:text-slate-300 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
     >
       <LanguageOutlined fontSize="small" />
