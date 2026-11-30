@@ -108,7 +108,7 @@ export function ContactEmail({
                             color: "#09090b",
                           }}
                           dangerouslySetInnerHTML={{
-                            __html: `${safeName} &lt;<a href="mailto:${safeEmail}" style="color:#10b981">${safeEmail}</a>&gt;`,
+                            __html: `${safeName} &lt;<a href="mailto:${safeEmail}" style="color:#b3400c">${safeEmail}</a>&gt;`,
                           }}
                         />
                       </td>

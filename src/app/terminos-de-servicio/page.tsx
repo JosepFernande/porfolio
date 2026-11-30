@@ -15,7 +15,7 @@ export default async function TermsPage() {
   const t = await getTranslations("LegalTerms");
 
   return (
-    <main className="max-w-4xl w-full mx-auto px-6 py-16 md:py-24">
+    <main id="inicio" className="max-w-4xl w-full mx-auto px-6 py-16 md:py-24">
       <article className="rounded-xl border border-gray-200 dark:border-slate-700/50 bg-card-light dark:bg-card-dark p-7 md:p-10">
         <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-6">
           {t("heading")}

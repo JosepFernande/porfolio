@@ -6,13 +6,15 @@ import {
   type CertificationCategory,
 } from "@/const/certifications.data";
 import { FileDownloadOutlined } from "@mui/icons-material";
-import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useState, type CSSProperties } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { cvHref } from "@/const/cv";
 import { raw } from "@/lib/i18n-helpers";
 import SectionHeader from "./SectionHeader";
 
 export default function Certification() {
   const t = useTranslations("Certifications");
+  const locale = useLocale();
   const [filter, setFilter] = useState<CertificationCategory>("all");
 
   const certItems = raw<
@@ -28,8 +30,9 @@ export default function Certification() {
       : CERTIFICATIONS.filter((c) => c.category === filter);
 
   return (
-    <section className="layout-content-container flex flex-col w-full flex-1 animate-fade-in-up">
+    <section className="w-full flex flex-col gap-14">
       <SectionHeader
+        index="02"
         tag={t("tag")}
         title={t("title")}
         accent={t("accent")}
@@ -37,100 +40,85 @@ export default function Certification() {
         titleId="certificaciones-title"
       />
 
-      {/* Filtros */}
-      <div className="flex gap-3 mb-12 flex-wrap justify-center md:justify-start">
-        {CERTIFICATION_FILTERS.map(({ id, icon: Icon }) => (
-          <button
-            key={id}
-            onClick={() => setFilter(id)}
-            className={`flex h-10 items-center gap-x-2 rounded-xl px-6 transition-all shadow-sm
-              ${
+      <div>
+        {/* Filters */}
+        <div role="group" className="flex gap-x-6 gap-y-2 mb-2 flex-wrap border-b border-slate-200 dark:border-slate-700">
+          {CERTIFICATION_FILTERS.map(({ id, icon: Icon }) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => setFilter(id)}
+              aria-pressed={filter === id}
+              className={`-mb-px flex h-11 items-center gap-x-2 border-b-2 px-1 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                 filter === id
-                  ? "bg-primary text-white scale-105"
-                  : "bg-white dark:bg-slate-800/50 border border-gray-200 dark:border-transparent hover:bg-gray-50 dark:hover:bg-slate-700/60"
+                  ? "border-primary text-primary"
+                  : "border-transparent text-slate-600 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white"
               }`}
-          >
-            <Icon className="text-[20px]!" />
-            <span className="text-sm font-medium">{t(`filters.${id}`)}</span>
-          </button>
-        ))}
-      </div>
-
-      {/* Timeline */}
-      <div className="relative space-y-8 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:w-0.5 before:bg-linear-to-b before:from-transparent before:via-gray-300 before:to-transparent dark:before:via-slate-700/60">
-        {filteredCertifications.map((cert) => {
-          const TimelineIcon = CERTIFICATION_ICON_MAP[cert.timelineIconKey];
-          const CardIcon = CERTIFICATION_ICON_MAP[cert.cardIconKey];
-          const item = certItems[cert.id];
-
-          return (
-            <div
-              key={cert.id}
-              className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group"
             >
-              {/* Timeline Icon */}
-              <div className="flex items-center justify-center w-10 h-10 rounded-full border-2 border-primary/20 bg-white dark:bg-slate-800/50 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 group-hover:border-primary group-hover:scale-110 transition-all">
-                {TimelineIcon && <TimelineIcon className="text-primary text-[20px]!" />}
-              </div>
+              <Icon className="text-[18px]!" />
+              <span>{t(`filters.${id}`)}</span>
+            </button>
+          ))}
+        </div>
 
-              {/* Card */}
-              <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-5 rounded-xl border border-gray-200 dark:border-slate-700/50 bg-card-light dark:bg-card-dark hover:shadow-md transition-all hover:border-primary/50 group-hover:-translate-y-1">
-                <div className="flex items-center justify-between mb-3">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 dark:bg-primary/20 text-primary">
-                      {CardIcon && <CardIcon className="text-[22px]!" />}
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-lg text-gray-900 dark:text-white group-hover:text-primary transition-colors">
-                        {item?.title ?? cert.id}
-                      </h3>
-                      <p className="text-xs text-gray-500 dark:text-gray-400">
-                        {item?.issuer ?? ""}
-                      </p>
-                    </div>
-                  </div>
+        {/* Ledger */}
+        <ul key={filter}>
+          {filteredCertifications.map((cert, i) => {
+            const CardIcon = CERTIFICATION_ICON_MAP[cert.cardIconKey];
+            const item = certItems[cert.id];
 
-                  <span className="text-xs font-medium px-2.5 py-0.5 rounded-lg bg-primary/10 dark:bg-primary/20 text-primary">
-                    {cert.year}
+            return (
+              <li
+                key={cert.id}
+                style={{ "--i": Math.min(i, 5) } as CSSProperties}
+                className="t-rise group grid grid-cols-1 md:grid-cols-[6rem_minmax(0,1fr)_minmax(0,1fr)] gap-x-8 gap-y-3 py-7 border-b border-slate-200 dark:border-slate-700"
+              >
+                <p className="ed-label text-primary pt-1.5">{cert.year}</p>
+
+                <div className="flex min-w-0 items-start gap-4">
+                  <span className="mt-1 text-slate-500 dark:text-slate-300 shrink-0">
+                    {CardIcon && <CardIcon className="text-[24px]!" />}
                   </span>
+                  <div className="min-w-0">
+                    <h3 className="font-(family-name:--font-heading) text-2xl md:text-3xl leading-tight wrap-break-word text-gray-900 dark:text-white">
+                      {item?.title ?? cert.id}
+                    </h3>
+                    <p className="ed-label text-slate-500 dark:text-slate-300 mt-2">
+                      {item?.issuer ?? ""}
+                    </p>
+                  </div>
                 </div>
 
-                <p className="text-sm text-gray-600 dark:text-gray-300 mb-4 line-clamp-2">
-                  {item?.description ?? ""}
-                </p>
-
-                <div className="flex flex-wrap gap-2 mb-3">
-                  {item?.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-[10px] font-medium px-2 py-1 rounded-lg border bg-gray-50 dark:bg-slate-800/50 border-gray-200 dark:border-slate-700/50 text-gray-500 dark:text-gray-400"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+                <div className="flex flex-col gap-4">
+                  <p className="text-sm md:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {item?.description ?? ""}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {item?.tags.map((tag) => (
+                      <span key={tag} className="ed-chip">
+                        {tag}
+                      </span>
+                    ))}
+                    {cert.credentialUrl && (
+                      <a
+                        href={cert.credentialUrl}
+                        className="ml-auto text-primary text-sm font-semibold underline underline-offset-4 hover:no-underline"
+                      >
+                        {t("viewCredential")}
+                      </a>
+                    )}
+                  </div>
                 </div>
-
-                {cert.credentialUrl && (
-                  <a
-                    href={cert.credentialUrl}
-                    className="inline-flex items-center text-primary text-xs font-bold hover:underline"
-                  >
-                    {t("viewCredential")}
-                  </a>
-                )}
-              </div>
-            </div>
-          );
-        })}
+              </li>
+            );
+          })}
+        </ul>
       </div>
-      <div className="mt-16 flex justify-center">
-        <a
-          href="/CV-Josep-Fernandez-Ortega.pdf"
-          download
-          className="flex min-w-50 cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 px-6 bg-primary dark:bg-primary text-white dark:text-white gap-2 text-base font-bold leading-normal tracking-[0.015em] transition-transform hover:scale-105 shadow-lg shadow-emerald-200/70 dark:shadow-none hover:shadow-emerald-300/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background-light dark:focus-visible:ring-offset-background-dark"
-        >
+
+      <div>
+        <a href={cvHref(locale)} download className="ed-btn">
           <FileDownloadOutlined />
-          <span className="truncate">{t("downloadFullCv")}</span>
+          <span>{t("downloadFullCv")}</span>
         </a>
       </div>
     </section>

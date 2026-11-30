@@ -1,5 +1,5 @@
 import "./globals.css";
-import { Manrope } from "next/font/google";
+import { Host_Grotesk, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getLocale, getTranslations, setRequestLocale } from "next-intl/server";
@@ -8,9 +8,21 @@ import Footer from "@/components/Footer";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next"
 
-const manrope = Manrope({
+const host = Host_Grotesk({
   subsets: ["latin"],
-  variable: "--font-display",
+  variable: "--font-host",
+});
+
+const serif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+});
+
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains",
 });
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -77,9 +89,26 @@ export default async function RootLayout({
             })();`,
           }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              name: "Josep Fernández Ortega",
+              jobTitle: "Full Stack Developer",
+              url: "https://josepfernandez.dev",
+              knowsAbout: ["Angular", "NestJS", "TypeScript", "Prisma", "PostgreSQL"],
+              sameAs: [
+                "https://github.com/JosepFernande",
+                "https://www.linkedin.com/in/josep-fern%C3%A1ndez-a84174247/",
+              ],
+            }),
+          }}
+        />
       </head>
       <body
-        className={`${manrope.variable} bg-background-light dark:bg-background-dark text-gray-900 dark:text-white font-(--font-display) transition-colors duration-300`}
+        className={`${host.variable} ${serif.variable} ${jetbrains.variable} bg-background-light dark:bg-background-dark text-gray-900 dark:text-white font-(family-name:--font-display) transition-colors duration-300`}
       >
         <Analytics />
         <NextIntlClientProvider messages={messages} locale={locale}>

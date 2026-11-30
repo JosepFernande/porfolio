@@ -5,44 +5,56 @@ import { useEffect, useRef, useState } from "react";
 import ThemeToggle from "./ThemeToggle";
 import LanguageToggle from "./LanguageToggle";
 import MobileMenu from "./MobileMenu";
+import NavDropdown from "./NavDropdown";
+import {
+  NAV_ENTRIES,
+  NAV_FOCUS_RING,
+  SECTION_IDS,
+  type ResolvedNavEntry,
+} from "@/const/nav.data";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
-
-const NAV_CONFIG = [
-  { sectionId: "inicio", i18nKey: "inicio" },
-  { sectionId: "habilidades", i18nKey: "habilidades" },
-  { sectionId: "certificaciones", i18nKey: "certificaciones" },
-  { sectionId: "experiencia", i18nKey: "experiencia" },
-  { sectionId: "case-studies", i18nKey: "caseStudies" },
-  { sectionId: "workflow", i18nKey: "workflow" },
-  { sectionId: "contacto", i18nKey: "contacto" },
-] as const;
-
-const SECTION_IDS = [
-  "inicio",
-  "habilidades",
-  "certificaciones",
-  "experiencia",
-  "case-studies",
-  "workflow",
-  "contacto",
-];
+import { useLocale, useTranslations } from "next-intl";
+import { usePathname } from "next/navigation";
+import { cvHref } from "@/const/cv";
 
 export default function Navbar() {
   const t = useTranslations("Navbar");
-  const [activeHref, setActiveHref] = useState("#inicio");
+  const locale = useLocale();
+  const pathname = usePathname();
+  // Sections only exist on the home page; elsewhere anchors must point back to it.
+  const isHome = pathname === "/";
+  const anchorBase = isHome ? "" : "/";
+  const cv = cvHref(locale);
+  const [scrollHref, setActiveHref] = useState("#inicio");
+  // No section is "current" away from the home page.
+  const activeHref = isHome ? scrollHref : "";
   const [isOpen, setIsOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
-  const navItems = NAV_CONFIG.map((item) => ({
-    href: `#${item.sectionId}`,
-    label: t(`items.${item.i18nKey}`),
-  }));
+  const navEntries: ResolvedNavEntry[] = NAV_ENTRIES.map((entry) =>
+    entry.type === "link"
+      ? {
+          type: "link",
+          href: `${anchorBase}#${entry.sectionId}`,
+          label: t(`items.${entry.i18nKey}`),
+        }
+      : {
+          type: "group",
+          key: entry.groupKey,
+          label: t(`groups.${entry.groupKey}`),
+          items: entry.children.map((child) => ({
+            href: `${anchorBase}#${child.sectionId}`,
+            label: t(`items.${child.i18nKey}`),
+          })),
+        },
+  );
 
   useEffect(() => {
+    if (!isHome) return;
+
     const setFromHash = () => {
       const hash = globalThis.location.hash;
-      if (hash && NAV_CONFIG.some((item) => `#${item.sectionId}` === hash)) {
+      if (hash && SECTION_IDS.some((id) => `#${id}` === hash)) {
         setActiveHref(hash);
       }
     };
@@ -72,65 +84,83 @@ export default function Navbar() {
       globalThis.removeEventListener("hashchange", setFromHash);
       globalThis.removeEventListener("scroll", onScroll);
     };
-  }, []);
+  }, [isHome]);
 
   return (
     <>
-      <header className="w-full border-b border-gray-200 dark:border-slate-700/50 bg-background-light/75 dark:bg-background-dark/80 backdrop-blur-lg sticky top-0 z-50">
-        <div className="px-6 lg:px-20 py-3 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <Link
-              href="/"
-              className="text-slate-900 dark:text-white text-xl font-bold tracking-tight"
-            >
-              Josep Fernández Ortega<span className="text-primary">.</span>
-            </Link>
-          </div>
-          <div className="flex items-center gap-8">
-            <nav
-              aria-label={t("ariaLabel")}
-              className="hidden xl:flex items-center gap-2 p-1 rounded-xl bg-white/70 dark:bg-surface-dark/70 border border-gray-200 dark:border-slate-700/50"
-            >
-              {navItems.map((item) => (
+      <a
+        href="#inicio"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-sm focus:bg-primary focus:px-5 focus:py-3 focus:text-sm focus:font-bold focus:text-on-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+      >
+        {t("skipToContent")}
+      </a>
+      <header className="w-full border-b border-slate-200 dark:border-slate-700 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md sticky top-0 z-50">
+        <div className="max-w-300 mx-auto px-6 md:px-10 h-16 flex items-center justify-between gap-6">
+          <Link
+            href="/"
+            aria-label="Josep Fernández Ortega"
+            className="flex items-baseline gap-2 text-gray-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <span aria-hidden="true" className="font-(family-name:--font-heading) text-3xl leading-none">
+              JF<span className="text-primary">.</span>
+            </span>
+            <span className="hidden sm:inline ed-label text-slate-600 dark:text-slate-300">
+              Josep Fernández Ortega
+            </span>
+          </Link>
+
+          <nav aria-label={t("ariaLabel")} className="hidden xl:flex items-center gap-7">
+            {navEntries.map((entry) =>
+              entry.type === "group" ? (
+                <NavDropdown
+                  key={entry.key}
+                  label={entry.label}
+                  items={entry.items}
+                  activeHref={activeHref}
+                  onNavigate={setActiveHref}
+                />
+              ) : (
                 <Link
-                  key={item.href}
-                  className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all ${activeHref === item.href
-                    ? "bg-primary/12 text-primary"
-                    : "text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary hover:bg-primary/8"
-                    } focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background-light dark:focus-visible:ring-offset-background-dark`}
-                  href={item.href}
-                  onClick={() => setActiveHref(item.href)}
-                  aria-current={activeHref === item.href ? "page" : undefined}
+                  key={entry.href}
+                  className={`relative py-1 text-sm font-medium transition-colors after:absolute after:left-0 after:-bottom-0.5 after:h-px after:bg-primary after:transition-[width] ${
+                    activeHref === entry.href
+                      ? "text-primary after:w-full"
+                      : "text-slate-600 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white after:w-0 hover:after:w-full"
+                  } ${NAV_FOCUS_RING}`}
+                  href={entry.href}
+                  onClick={() => setActiveHref(entry.href)}
+                  aria-current={activeHref === entry.href ? "page" : undefined}
                 >
-                  {item.label}
+                  {entry.label}
                 </Link>
-              ))}
-            </nav>
-            <div className="flex items-center gap-4">
-              <div className="sm:flex hidden items-center gap-4">
-                <LanguageToggle />
-                <ThemeToggle variant="icon" />
-              </div>
-              <a
-                href="/CV-Josep-Fernandez-Ortega.pdf"
-                download
-                className="flex bg-primary hover:bg-primary-hover text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-all items-center gap-2 shadow-[0_6px_20px_rgba(16,185,129,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background-light dark:focus-visible:ring-offset-background-dark"
-              >
-                <span>{t("downloadCv")}</span>
-                <FileDownloadOutlined />
-              </a>
-              <button
-                type="button"
-                ref={triggerRef}
-                className="flex xl:hidden p-2 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-800/60 text-slate-600 dark:text-slate-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
-                aria-expanded={isOpen}
-                aria-controls="mobile-menu"
-                aria-label={t("menu.toggle")}
-                onClick={() => setIsOpen(true)}
-              >
-                <Menu />
-              </button>
+              ),
+            )}
+          </nav>
+
+          <div className="flex items-center gap-4">
+            <div className="sm:flex hidden items-center gap-4">
+              <LanguageToggle />
+              <ThemeToggle variant="icon" />
             </div>
+            <a
+              href={cv}
+              download
+              className="ed-btn hidden sm:inline-flex min-h-10! py-2! px-4! text-sm!"
+            >
+              <span>{t("downloadCv")}</span>
+              <FileDownloadOutlined className="text-xl!" />
+            </a>
+            <button
+              type="button"
+              ref={triggerRef}
+              className="flex xl:hidden p-2 rounded-sm hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              aria-expanded={isOpen}
+              aria-controls="mobile-menu"
+              aria-label={t("menu.toggle")}
+              onClick={() => setIsOpen(true)}
+            >
+              <Menu />
+            </button>
           </div>
         </div>
       </header>
@@ -139,14 +169,15 @@ export default function Navbar() {
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}
         triggerRef={triggerRef}
-        items={navItems}
+        entries={navEntries}
+        activeHref={activeHref}
         localeToggle={<LanguageToggle />}
         themeToggle={<ThemeToggle variant="icon" />}
         cvCta={
           <a
-            href="/CV-Josep-Fernandez-Ortega.pdf"
+            href={cv}
             download
-            className="flex items-center gap-2 bg-primary hover:bg-primary-hover text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-all shadow-[0_6px_20px_rgba(16,185,129,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background-light dark:focus-visible:ring-offset-background-dark"
+            className="ed-btn"
           >
             <span>{t("downloadCv")}</span>
             <FileDownloadOutlined />

@@ -18,12 +18,12 @@
  *  - Greppable: search for `raw(` to find every `t.raw` usage in the codebase.
  */
 export function raw<T>(
-  // The `any` here is a known limitation of next-intl 4.x: the strict namespace
-  // types make t.raw's key parameter a generic `NamespacedMessageKeys<M, N>`,
-  // which is not assignable from a simple `string`. We use `any` so the helper
-  // accepts the actual translator type, but the return value is still typed via T.
-  t: { raw: (key: any) => unknown },
-  key: any
+  // next-intl 4.x types t.raw's key parameter as a namespaced key union, which a
+  // plain `string` parameter cannot accept. Declaring the parameter as `never`
+  // works through contravariance: `never` is assignable to any key type, so every
+  // translator is accepted without `any`. The return value is typed via T.
+  t: { raw: (key: never) => unknown },
+  key: string,
 ): T {
-  return t.raw(key) as T;
+  return t.raw(key as never) as T;
 }

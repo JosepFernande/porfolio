@@ -1,0 +1,63 @@
+\documentclass[10pt]{article}
+\usepackage{cv-style}
+\usepackage[spanish,es-noshorthands]{babel}
+\hypersetup{pdftitle={Josep Fernández Ortega — CV},pdfauthor={Josep Fernández Ortega},pdflang={es}}
+
+\begin{document}
+
+\cvheader{Josep Fernández Ortega}
+  {Desarrollador Full Stack\sep Angular y NestJS\sep Arquitectura Frontend\sep Modernización Legacy}
+  {Puntarenas, Costa Rica\sep \href{mailto:fernandezjos98@gmail.com}{fernandezjos98@gmail.com}\sep 844-60212\\[1pt]
+   \href{https://josepfernandez.dev}{josepfernandez.dev}\sep
+   \href{https://github.com/JosepFernande}{github.com/JosepFernande}\sep
+   \href{https://www.linkedin.com/in/josep-fern\%C3\%A1ndez-a84174247/}{linkedin.com/in/josep-fernández}}
+
+\section{Perfil profesional}
+Desarrollador Full Stack con más de 2 años de experiencia en aplicaciones empresariales. Enfoque en \textbf{Angular}, evolución de sistemas legacy y definición de proyectos desde cero, con experiencia en liderazgo técnico, estándares de calidad y arquitectura frontend. Construyo un producto propio con \textbf{NestJS, Prisma y PostgreSQL} y aplico IA al desarrollo con un proceso: especificación primero, revisión adversarial y verificación propia.
+
+\section{Experiencia profesional}
+\entry{PeopleApps}{Desarrollador Frontend}{Feb 2024 -- Actualidad}
+\begin{itemize}
+  \item Desarrollo y mantenimiento evolutivo de aplicaciones empresariales con Angular, Razor y JavaScript, incluidas mejoras funcionales y correctivas en módulos críticos de sistemas core.
+  \item Definición de arquitectura frontend, patrones, estructura de carpetas y lineamientos técnicos en proyectos nuevos.
+  \item Liderazgo técnico de equipo durante un período: calidad de código, soporte técnico y buenas prácticas.
+  \item Migración de sistema legacy (Razor + JavaScript) a Angular moderno con Signals, OnPush, Lazy Loading y zoneless.
+  \item Panel administrativo en Angular para un ecosistema .NET MAUI (usuarios y notificaciones) y módulos de e-commerce multirol con mapas interactivos.
+  \item Trabajo con una librería interna de componentes Angular multi-tenant (tokens de diseño en tres capas y tema por cliente).
+\end{itemize}
+\stack{Stack}{Angular, Razor, JavaScript, .NET MAUI, Signals, OnPush, Lazy Loading, Zoneless}
+
+\entry{Createc Solution S.A.}{Desarrollador Full Stack}{Ago 2023 -- Ene 2024}
+\begin{itemize}
+  \item Plataforma de gestión de consultas médicas y exámenes clínicos: módulos de negocio y participación en el diseño técnico y la arquitectura.
+  \item Modelado y mantenimiento de base de datos relacional con MySQL; migraciones, Composer y Eloquent ORM.
+\end{itemize}
+\stack{Stack}{Laravel, Livewire, JavaScript, MySQL, Composer, Eloquent ORM}
+
+\section{Proyecto propio}
+\entry{Adquira}{Plataforma B2B multi-tenant de pedidos}{En desarrollo}
+\begin{itemize}
+  \item Monorepo con Angular (standalone, Tailwind, Spartan UI) y NestJS con Prisma sobre PostgreSQL. Tenant resuelto por subdominio, con roles de administrador, bodega, agente y cliente.
+  \item Historial de estados en pedidos, libros de stock y comisiones de solo inserción, borrado lógico con auditoría.
+  \item Plano de superadministración separado: secreto JWT, tablas y cookie propios, hash argon2id, límites de tasa y detección de reutilización de refresh tokens.
+  \item CI con GitHub Actions (lint, pruebas, verificación de tokens de diseño y build). Preparando el onboarding del primer cliente.
+\end{itemize}
+
+\section{IA aplicada al desarrollo}
+\begin{itemize}
+  \item Desarrollo guiado por especificación (brief, spec, plan y tareas) con tareas que dejan evidencia verificable y TDD.
+  \item Revisión adversarial con dos revisores independientes y contraste de hallazgos; PRs encadenados para cambios revisables.
+  \item Memoria persistente entre sesiones, skills propias y servidores MCP. Principio: la IA ejecuta, yo dirijo y verifico.
+\end{itemize}
+
+\section{Educación y certificaciones}
+\skillrow{Educación}{Bachillerato en Informática Empresarial, Universidad de Costa Rica (Golfito)\sep Técnico Medio en Informática en Soporte y Bachillerato en Educación Media, CTP Umberto Melloni Campanini}
+\skillrow{Certificaciones}{Product Owner (2025)\sep Scrum Master (2024)\sep Scrum Developer (2024)\sep Angular Junior (2024)\sep Scrum Fundamentals (2023)}
+
+\section{Habilidades técnicas}
+\skillrow{Frontend}{Angular, React, Next.js, JavaScript y TypeScript, Tailwind CSS, Razor, .NET MAUI}
+\skillrow{Backend}{NestJS, Laravel, .NET Core, Prisma, Eloquent ORM}
+\skillrow{Datos}{PostgreSQL, MySQL, SQL Server}
+\skillrow{Prácticas}{Git, CI/CD, TDD, Scrum, Kanban}
+
+\end{document}
