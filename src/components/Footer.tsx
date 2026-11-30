@@ -85,7 +85,7 @@ export default function Footer() {
           <p className="text-gray-500 dark:text-slate-300 text-xs font-normal">
             {t("copyright")}
           </p>
-          <div className="flex gap-6" aria-label={t("legalAriaLabel")}>
+          <div className="flex gap-6" role="group" aria-label={t("legalAriaLabel")}>
             <a
               className="text-xs text-gray-500 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors"
               href="/politica-de-privacidad"

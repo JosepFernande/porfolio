@@ -167,8 +167,16 @@ export default function MobileMenu({
                 onClose={onClose}
               />
             ) : (
-              <div key={entry.key} className="mt-3 flex flex-col gap-1">
-                <p className="ed-label px-4 pb-1 text-slate-500 dark:text-slate-300">
+              <div
+                key={entry.key}
+                role="group"
+                aria-labelledby={`mobile-nav-group-${entry.key}`}
+                className="mt-3 flex flex-col gap-1"
+              >
+                <p
+                  id={`mobile-nav-group-${entry.key}`}
+                  className="ed-label px-4 pb-1 text-slate-500 dark:text-slate-300"
+                >
                   {entry.label}
                 </p>
                 {entry.items.map((item) => (
