@@ -3,23 +3,87 @@
 /* Tailwind v4: habilitar dark mode por clase `.dark` */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Configuración Tailwind v4 */
+/* Theme: warm paper + ink with one ember accent. Switched by `.dark`. */
+:root {
+  --primary: #b3400c;
+  --primary-hover: #8f3209;
+  --on-primary: #ffffff;
+}
+
+.dark {
+  --primary: #ff8a57;
+  --primary-hover: #ffa57f;
+  --on-primary: #13110f;
+}
+
+/* Semantic colors that follow the theme variables above */
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+}
+
 @theme {
-  /* Minimal Premium — Graphite + Emerald */
-  --color-primary: #10b981;
-  --color-primary-hover: #059669;
-  --color-background-light: #f4f7f6;
-  --color-background-dark: #0f1115;
-  --color-surface-light: #ffffff;
-  --color-surface-dark: #171b22;
-  --color-card-light: #ffffff;
-  --color-card-dark: #1b2029;
-  --color-text-secondary-dark: #a8b0bc;
-  --color-suborder-surface-dark: #242b36;
+  /* Ink panel used for diagrams */
+  --color-panel: #1b1713;
+  --color-panel-ink: #f2ede4;
+  --color-background-light: #f3efe7;
+  --color-background-dark: #13110f;
+  --color-surface-light: #faf7f1;
+  --color-surface-dark: #1c1916;
+  --color-card-light: #faf7f1;
+  --color-card-dark: #1c1916;
+  --color-text-secondary-dark: #aaa194;
+  --color-suborder-surface-dark: #26221e;
+  --color-white: #fffdf8;
 
-  --font-display: "Manrope", sans-serif;
+  /* Warm neutrals replace the default slate and gray scales */
+  --color-slate-50: #f8f5ef;
+  --color-slate-100: #ece6da;
+  --color-slate-200: #d8d0c2;
+  --color-slate-300: #bdb3a2;
+  --color-slate-400: #958b7c;
+  --color-slate-500: #5b534a;
+  --color-slate-600: #4a433b;
+  --color-slate-700: #37322c;
+  --color-slate-800: #26221e;
+  --color-slate-900: #1c1916;
+  --color-slate-950: #13110f;
+  --color-gray-50: #f8f5ef;
+  --color-gray-100: #ece6da;
+  --color-gray-200: #d8d0c2;
+  --color-gray-300: #bdb3a2;
+  --color-gray-400: #958b7c;
+  --color-gray-500: #5b534a;
+  --color-gray-600: #4a433b;
+  --color-gray-700: #37322c;
+  --color-gray-800: #26221e;
+  --color-gray-900: #1b1713;
+  --color-gray-950: #13110f;
 
-  --shadow-glow: 0 0 24px rgba(16, 185, 129, 0.28);
+  /* Typography */
+  --font-display: var(--font-host), system-ui, sans-serif;
+  --font-heading: var(--font-serif), Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  /* Square, editorial geometry: every rounded-* utility collapses to a hairline radius */
+  --radius-xs: 0px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 3px;
+  --radius-2xl: 3px;
+  --radius-3xl: 4px;
+  --radius-4xl: 4px;
+
+  /* Flat surfaces: shadows reduced to a hairline */
+  --shadow-xs: 0 0 0 transparent;
+  --shadow-sm: 0 1px 0 rgba(27, 23, 19, 0.06);
+  --shadow-md: 0 1px 0 rgba(27, 23, 19, 0.08);
+  --shadow-lg: 0 1px 0 rgba(27, 23, 19, 0.08);
+  --shadow-xl: 0 1px 0 rgba(27, 23, 19, 0.08);
+  --shadow-2xl: 0 1px 0 rgba(27, 23, 19, 0.08);
+  --shadow-glow: 0 0 0 transparent;
 
   --animate-float: float 6s ease-in-out infinite;
   --animate-fade-in: fade-in 0.7s ease-out both;
@@ -86,13 +150,168 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Motion tokens (transitions.dev scale). Reference with var(--…). */
+:root {
+  --duration-stagger: 40ms;
+  --duration-quick: 150ms;
+  --duration-fast: 250ms;
+  --duration-medium: 350ms;
+  --duration-very-slow: 500ms;
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: ease-in-out;
+  --ease-bounce: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --distance-medium: 12px;
+}
+
+/* Scroll reveal: hidden only when JS can run, so no-JS visitors still see content. */
+@media (scripting: enabled) {
+  .t-reveal {
+    opacity: 0;
+    transform: translateY(var(--distance-medium));
+    transition:
+      opacity var(--duration-very-slow) var(--ease-smooth-out),
+      transform var(--duration-very-slow) var(--ease-smooth-out);
+    transition-delay: calc(var(--reveal-i, 0) * var(--duration-stagger) * 2);
+    will-change: opacity, transform;
+  }
+  .t-reveal[data-revealed="true"] {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+}
+
+/* Load / swap entrance, pure CSS (works before hydration). Stagger with --i. */
+.t-rise {
+  animation: fade-in-up var(--duration-very-slow) var(--ease-smooth-out) both;
+  animation-delay: calc(var(--i, 0) * var(--duration-stagger) * 2);
+}
+
+/* Success check: stroke-draw. pathLength="1" on the path avoids hardcoding the length. */
+.t-check-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: check-draw var(--duration-very-slow) var(--ease-smooth-out) 150ms forwards;
+}
+@keyframes check-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
     scroll-behavior: auto !important;
+  }
+  .t-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Display headings: editorial serif, large and tight */
+@layer base {
+  h1,
+  h2 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-synthesis: none;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  /* Small mono label used for indexes and metadata */
+  .ed-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  /* Primary action: flat ember block */
+  .ed-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 2px;
+    border: 1px solid var(--primary);
+    background: var(--primary);
+    color: var(--on-primary);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    transition:
+      background-color var(--duration-fast),
+      border-color var(--duration-fast),
+      transform var(--duration-fast) var(--ease-smooth-out);
+  }
+  .ed-btn:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+    transform: translateY(-2px);
+  }
+  .ed-btn:active {
+    transform: translateY(0);
+  }
+  /* Secondary action: ink outline */
+  .ed-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 2px;
+    border: 1px solid currentColor;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    transition:
+      background-color var(--duration-fast),
+      color var(--duration-fast),
+      transform var(--duration-fast) var(--ease-smooth-out);
+  }
+  .ed-btn-ghost:hover {
+    background: var(--color-gray-900);
+    color: var(--color-background-light);
+    transform: translateY(-2px);
+  }
+  .dark .ed-btn-ghost:hover {
+    background: var(--color-background-light);
+    color: var(--color-background-dark);
+  }
+  /* Tag: hairline box, mono text */
+  .ed-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.25rem 0.625rem;
+    border: 1px solid var(--color-slate-200);
+    border-radius: 2px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+    color: var(--color-slate-600);
+  }
+  .dark .ed-chip {
+    border-color: var(--color-slate-700);
+    color: var(--color-slate-300);
+  }
+  .ed-chip-accent {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .dark .ed-chip-accent {
+    border-color: var(--primary);
+    color: var(--primary);
   }
 }

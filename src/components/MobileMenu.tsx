@@ -3,12 +3,14 @@
 import React, { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { Close } from "@mui/icons-material";
+import type { NavItem, ResolvedNavEntry } from "@/const/nav.data";
 
 interface MobileMenuProps {
   isOpen: boolean;
   onClose: () => void;
   triggerRef: React.RefObject<HTMLButtonElement | null>;
-  items: { href: string; label: string }[];
+  entries: readonly ResolvedNavEntry[];
+  activeHref: string;
   localeToggle: React.ReactNode;
   themeToggle: React.ReactNode;
   cvCta: React.ReactNode;
@@ -16,11 +18,37 @@ interface MobileMenuProps {
 
 const FOCUSABLE = "a[href], button:not([disabled]), [tabindex]:not([tabindex='-1'])";
 
+function DrawerLink({
+  item,
+  active,
+  onClose,
+  nested = false,
+}: {
+  item: NavItem;
+  active: boolean;
+  onClose: () => void;
+  nested?: boolean;
+}) {
+  return (
+    <a
+      href={item.href}
+      onClick={onClose}
+      aria-current={active ? "page" : undefined}
+      className={`rounded-xl py-3 text-sm font-semibold transition-colors hover:bg-primary/8 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+        nested ? "pl-8 pr-4" : "px-4"
+      } ${active ? "text-primary" : "text-slate-600 dark:text-slate-300"}`}
+    >
+      {item.label}
+    </a>
+  );
+}
+
 export default function MobileMenu({
   isOpen,
   onClose,
   triggerRef,
-  items,
+  entries,
+  activeHref,
   localeToggle,
   themeToggle,
   cvCta,
@@ -98,7 +126,7 @@ export default function MobileMenu({
     <>
       {/* Backdrop — closes on click, blocks scroll-through on iOS */}
       <div
-        className={`fixed inset-0 z-40 bg-black/50 transition-opacity duration-300 motion-reduce:transition-none touch-none ${isOpen
+        className={`fixed inset-0 z-40 bg-black/50 transition-opacity duration-(--duration-fast) motion-reduce:transition-none touch-none ${isOpen
           ? "opacity-100"
           : "pointer-events-none opacity-0"
           }`}
@@ -113,7 +141,7 @@ export default function MobileMenu({
         role="dialog"
         aria-modal="true"
         aria-label={t("menu.open")}
-        className={`fixed top-0 right-0 z-[60] flex h-full w-72 flex-col bg-surface-light dark:bg-surface-dark shadow-2xl transition-transform duration-300 ease-in-out motion-reduce:transition-none ${isOpen ? "translate-x-0" : "translate-x-full invisible"
+        className={`fixed top-0 right-0 z-[60] flex h-full w-72 flex-col bg-surface-light dark:bg-surface-dark shadow-2xl transition-transform duration-(--duration-fast) ease-(--ease-smooth-out) motion-reduce:transition-none ${isOpen ? "translate-x-0" : "translate-x-full invisible"
           }`}
       >
         {/* Close button */}
@@ -122,7 +150,7 @@ export default function MobileMenu({
             type="button"
             onClick={onClose}
             aria-label={t("menu.close")}
-            className="rounded-xl p-2 text-slate-600 transition-colors hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-slate-800/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+            className="rounded-xl p-2 text-slate-600 transition-colors hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-slate-800/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <Close />
           </button>
@@ -130,16 +158,31 @@ export default function MobileMenu({
 
         {/* Nav links */}
         <nav className="flex flex-col gap-1 px-4" aria-label={t("ariaLabel")}>
-          {items.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              onClick={onClose}
-              className="rounded-xl px-4 py-3 text-sm font-semibold text-slate-600 transition-colors hover:bg-primary/8 hover:text-primary dark:text-slate-300 dark:hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
-            >
-              {item.label}
-            </a>
-          ))}
+          {entries.map((entry) =>
+            entry.type === "link" ? (
+              <DrawerLink
+                key={entry.href}
+                item={entry}
+                active={entry.href === activeHref}
+                onClose={onClose}
+              />
+            ) : (
+              <div key={entry.key} className="mt-3 flex flex-col gap-1">
+                <p className="ed-label px-4 pb-1 text-slate-500 dark:text-slate-300">
+                  {entry.label}
+                </p>
+                {entry.items.map((item) => (
+                  <DrawerLink
+                    key={item.href}
+                    item={item}
+                    active={item.href === activeHref}
+                    onClose={onClose}
+                    nested
+                  />
+                ))}
+              </div>
+            ),
+          )}
         </nav>
 
         {/* Divider */}

@@ -1,10 +1,13 @@
+import Reveal from "./Reveal";
 interface SectionHeaderProps {
     tag: string;
     title: string;
     accent?: string;
     description?: string;
     titleId?: string;
-    align?: "left" | "center";
+    index?: string;
+    /** Single-column layout, for headers placed inside a narrow column. */
+    stacked?: boolean;
 }
 
 export default function SectionHeader({
@@ -13,27 +16,39 @@ export default function SectionHeader({
     accent,
     description,
     titleId,
-    align = "left",
+    index,
+    stacked = false,
 }: SectionHeaderProps) {
-    const alignClass = align === "center" ? "text-center items-center" : "text-left items-start";
-
     return (
-        <div className={`flex flex-col gap-3 ${alignClass}`}>
-            <div className="flex items-center gap-2">
-                <span className="h-px w-8 bg-primary" aria-hidden="true"></span>
-                <span className="text-primary font-semibold uppercase tracking-wider text-xs">{tag}</span>
+        <Reveal
+            as="header"
+            className={`grid grid-cols-1 gap-6 ${stacked ? "" : "lg:grid-cols-12 lg:gap-10 items-end"}`}
+        >
+            <div className={`flex flex-col gap-5 ${stacked ? "" : "lg:col-span-7"}`}>
+                <p className="ed-label text-primary flex items-center gap-3">
+                    {index ? <span aria-hidden="true">{index}</span> : null}
+                    {index ? <span aria-hidden="true" className="h-px w-10 bg-primary" /> : null}
+                    <span>{tag}</span>
+                </p>
+                <h2
+                    id={titleId}
+                    className={`leading-[0.98] text-gray-900 dark:text-white ${
+                        stacked ? "text-5xl md:text-6xl" : "text-5xl md:text-6xl lg:text-7xl"
+                    }`}
+                >
+                    {title}
+                    {accent ? <em className="text-primary not-italic font-normal italic"> {accent}</em> : null}
+                </h2>
             </div>
-
-            <h2 id={titleId} className="text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white leading-tight tracking-tight">
-                {title}
-                {accent ? <span className="text-primary"> {accent}</span> : null}
-            </h2>
-
             {description ? (
-                <p className="text-slate-600 dark:text-slate-400 max-w-2xl text-lg leading-relaxed">
+                <p
+                    className={`text-slate-600 dark:text-slate-300 text-base md:text-lg leading-relaxed ${
+                        stacked ? "" : "lg:col-span-5"
+                    }`}
+                >
                     {description}
                 </p>
             ) : null}
-        </div>
+        </Reveal>
     );
 }

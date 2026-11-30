@@ -4,7 +4,6 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
-  CheckCircleOutlined,
   EmailOutlined,
   ErrorOutlineOutlined,
   LockOutlined,
@@ -17,6 +16,7 @@ import { GitHubDark, GitHubLight, LinkedIn } from "developer-icons";
 
 import { useTranslations } from "next-intl";
 import SectionHeader from "./SectionHeader";
+import Reveal from "./Reveal";
 import {
   createContactSchema,
   type ContactFormData,
@@ -105,22 +105,23 @@ export default function ContactMe() {
         {/* ------------------------------------------------------------------ */}
         {/* Left column — info & links                                          */}
         {/* ------------------------------------------------------------------ */}
-        <div className="flex flex-col gap-8 animate-fade-in-up">
+        <Reveal className="flex flex-col gap-8">
           <SectionHeader
             tag={t("tag")}
             title={t("title")}
             accent={t("accent")}
             description={t("description")}
             titleId="contacto-title"
+            stacked
           />
           <div className="flex flex-col gap-4">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-gray-500">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-gray-300">
               {t("findMeOn")}
             </h3>
             <div className="flex flex-wrap gap-4">
               <a
                 aria-label="GitHub"
-                className="group flex items-center gap-3 px-5 py-3 rounded-xl bg-white dark:bg-surface-dark border border-slate-200 dark:border-slate-700 hover:border-primary dark:hover:border-primary transition-all duration-300 shadow-sm hover:shadow-md hover:shadow-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background-light dark:focus-visible:ring-offset-background-dark"
+                className="group flex items-center gap-3 px-5 py-3 rounded-sm bg-white dark:bg-surface-dark border border-slate-200 dark:border-slate-700 hover:border-primary dark:hover:border-primary transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background-light dark:focus-visible:ring-offset-background-dark"
                 href="https://github.com/JosepFernande"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -135,7 +136,7 @@ export default function ContactMe() {
               </a>
               <a
                 aria-label="LinkedIn"
-                className="group flex items-center gap-3 px-5 py-3 rounded-xl bg-white dark:bg-surface-dark border border-slate-200 dark:border-slate-700 hover:border-primary dark:hover:border-primary transition-all duration-300 shadow-sm hover:shadow-md hover:shadow-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background-light dark:focus-visible:ring-offset-background-dark"
+                className="group flex items-center gap-3 px-5 py-3 rounded-sm bg-white dark:bg-surface-dark border border-slate-200 dark:border-slate-700 hover:border-primary dark:hover:border-primary transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background-light dark:focus-visible:ring-offset-background-dark"
                 href="https://www.linkedin.com/in/josep-fern%C3%A1ndez-a84174247/"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -145,7 +146,7 @@ export default function ContactMe() {
               </a>
               <a
                 aria-label="Email"
-                className="group flex items-center gap-3 px-5 py-3 rounded-xl bg-white dark:bg-surface-dark border border-slate-200 dark:border-slate-700 hover:border-primary dark:hover:border-primary transition-all duration-300 shadow-sm hover:shadow-md hover:shadow-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background-light dark:focus-visible:ring-offset-background-dark"
+                className="group flex items-center gap-3 px-5 py-3 rounded-sm bg-white dark:bg-surface-dark border border-slate-200 dark:border-slate-700 hover:border-primary dark:hover:border-primary transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background-light dark:focus-visible:ring-offset-background-dark"
                 href="mailto:fernandezjos98@gmail.com"
               >
                 <EmailOutlined className="text-2xl! group-hover:text-primary transition-colors" />
@@ -153,7 +154,7 @@ export default function ContactMe() {
               </a>
             </div>
           </div>
-          <div className="hidden lg:block mt-8 p-6 rounded-2xl bg-linear-to-br from-primary/20 to-transparent border border-primary/10">
+          <div className="hidden lg:block mt-8 p-6 border-l-2 border-primary bg-slate-100/70 dark:bg-slate-800/40">
             <div className="flex items-center gap-4 text-slate-800 dark:text-white/80">
               <VerifiedOutlined className="text-3xl! text-primary" />
               <div>
@@ -164,25 +165,35 @@ export default function ContactMe() {
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
 
         {/* ------------------------------------------------------------------ */}
         {/* Right column — contact form                                         */}
         {/* ------------------------------------------------------------------ */}
         <div className="w-full">
-          <div className="bg-white dark:bg-surface-dark rounded-2xl p-6 md:p-8 shadow-xl border border-slate-100 dark:border-slate-700 relative overflow-hidden group">
-            <div className="absolute -top-20 -right-20 w-64 h-64 bg-primary/5 rounded-full blur-3xl group-hover:bg-primary/10 transition-colors duration-500" />
+          <div className="bg-white dark:bg-surface-dark p-6 md:p-8 border border-slate-200 dark:border-slate-700 relative overflow-hidden">
 
             {/* ---- Success overlay ---- */}
             {submitStatus === "success" && (
-              <div className="absolute inset-0 bg-white dark:bg-surface-dark flex flex-col items-center justify-center text-center p-6 z-20 rounded-2xl animate-fade-in">
-                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4">
-                  <CheckCircleOutlined className="text-4xl! text-primary animate-bounce-short" />
+              <div className="absolute inset-0 bg-white dark:bg-surface-dark flex flex-col items-center justify-center text-center p-6 z-20 rounded-3xl animate-fade-in">
+                <div className="w-16 h-16 bg-primary/10 rounded-sm flex items-center justify-center mb-4">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="size-9 text-primary">
+                    <path
+                      d="M5 12.5l4.5 4.5L19 7.5"
+                      pathLength={1}
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={2.5}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="t-check-path"
+                    />
+                  </svg>
                 </div>
                 <h3 className="text-xl font-bold text-slate-800 dark:text-white mb-2">
                   {t("success.title")}
                 </h3>
-                <p className="text-slate-500 dark:text-gray-400 text-sm">
+                <p className="text-slate-500 dark:text-gray-300 text-sm">
                   {t("success.body")}
                 </p>
                 <button
@@ -226,7 +237,7 @@ export default function ContactMe() {
                   </div>
                   <input
                     {...register("email")}
-                    className="w-full pl-12 pr-4 py-4 rounded-xl bg-background-light dark:bg-background-dark border border-slate-200 dark:border-slate-600 focus:border-primary dark:focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-slate-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600 aria-invalid:border-red-400"
+                    className="w-full pl-12 pr-4 py-4 rounded-xl bg-background-light dark:bg-background-dark border border-slate-500 dark:border-slate-400 focus:border-primary dark:focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all text-slate-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600 aria-invalid:border-red-400"
                     id="email"
                     placeholder={t("emailPlaceholder")}
                     type="email"
@@ -259,7 +270,7 @@ export default function ContactMe() {
                   </div>
                   <textarea
                     {...register("message")}
-                    className="w-full pl-12 pr-4 py-4 rounded-xl bg-background-light dark:bg-background-dark border border-slate-200 dark:border-slate-600 focus:border-primary dark:focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all resize-none text-slate-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600 aria-invalid:border-red-400"
+                    className="w-full pl-12 pr-4 py-4 rounded-xl bg-background-light dark:bg-background-dark border border-slate-500 dark:border-slate-400 focus:border-primary dark:focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all resize-none text-slate-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600 aria-invalid:border-red-400"
                     id="message"
                     placeholder={t("messagePlaceholder")}
                     rows={5}
@@ -294,7 +305,7 @@ export default function ContactMe() {
                 <div>
                   <label
                     htmlFor="consent"
-                    className="text-sm text-slate-600 dark:text-gray-400 cursor-pointer"
+                    className="text-sm text-slate-600 dark:text-gray-300 cursor-pointer"
                   >
                     {t.rich("consent", {
                       link: (chunks) => (
@@ -375,7 +386,7 @@ export default function ContactMe() {
               {/* Submit */}
               <div className="pt-2">
                 <button
-                  className="group relative w-full h-14 bg-primary hover:bg-primary-hover text-white rounded-xl font-bold text-base tracking-wide transition-all duration-300 flex items-center justify-center gap-2 overflow-hidden shadow-[0_0_20px_rgba(16,185,129,0.25)] hover:shadow-[0_0_30px_rgba(16,185,129,0.4)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background-light dark:focus-visible:ring-offset-background-dark disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="group relative w-full h-14 bg-primary hover:bg-primary-hover text-on-primary rounded-xl font-bold text-base tracking-wide transition-[background-color,transform] duration-(--duration-fast) ease-(--ease-smooth-out) flex items-center justify-center gap-2 overflow-hidden active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background-light dark:focus-visible:ring-offset-background-dark disabled:opacity-60 disabled:cursor-not-allowed"
                   id="submit-btn"
                   type="submit"
                   disabled={isSubmitting}
@@ -397,7 +408,7 @@ export default function ContactMe() {
             </form>
           </div>
 
-          <div className="mt-6 flex justify-center lg:justify-start gap-2 text-sm text-slate-400 dark:text-gray-500">
+          <div className="mt-6 flex justify-center lg:justify-start gap-2 text-sm text-slate-600 dark:text-gray-300">
             <LockOutlined className="text-sm!" />
             <p>{t("privacyNote")}</p>
           </div>

@@ -6,6 +6,12 @@ import { useTranslations } from "next-intl";
 
 type Theme = "light" | "dark";
 
+// Icon swap: both icons share one grid cell and cross-fade with scale + blur.
+const ICON_SWAP =
+  "col-start-1 row-start-1 transition-[opacity,transform,filter] duration-(--duration-fast) ease-(--ease-in-out) motion-reduce:transition-none";
+const ICON_ON = "opacity-100 scale-100 blur-none";
+const ICON_OFF = "opacity-0 scale-50 blur-[2px]";
+
 interface ThemeToggleProps {
   readonly variant?: "icon" | "switch";
 }
@@ -52,7 +58,7 @@ export default function ThemeToggle({ variant = "icon" }: ThemeToggleProps) {
           type="button"
         >
           <span
-            className={`h-4.5 w-4.5 rounded-full bg-white shadow-sm transition-transform duration-300 ${
+            className={`h-4.5 w-4.5 rounded-full bg-white shadow-sm transition-transform duration-(--duration-medium) ease-(--ease-bounce) motion-reduce:transition-none ${
               isDark ? "translate-x-5" : "translate-x-0"
             }`}
           />
@@ -69,7 +75,16 @@ export default function ThemeToggle({ variant = "icon" }: ThemeToggleProps) {
       onClick={toggleTheme}
       type="button"
     >
-      {isDark ? <LightModeOutlined /> : <DarkModeOutlined />}
+      <span className="grid size-6 place-items-center">
+        <LightModeOutlined
+          aria-hidden="true"
+          className={`${ICON_SWAP} ${isDark ? ICON_ON : ICON_OFF}`}
+        />
+        <DarkModeOutlined
+          aria-hidden="true"
+          className={`${ICON_SWAP} ${isDark ? ICON_OFF : ICON_ON}`}
+        />
+      </span>
     </button>
   );
 }

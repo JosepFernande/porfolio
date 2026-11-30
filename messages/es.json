@@ -5,11 +5,17 @@
       "habilidades": "Habilidades",
       "certificaciones": "Certificaciones",
       "experiencia": "Experiencia",
-      "caseStudies": "Case Studies",
+      "caseStudies": "Proyectos",
       "workflow": "Workflow",
+      "ai": "IA aplicada",
       "contacto": "Contacto"
     },
+    "groups": {
+      "profile": "Perfil",
+      "method": "Método"
+    },
     "ariaLabel": "Navegación principal",
+    "skipToContent": "Saltar al contenido",
     "downloadCv": "Descargar CV",
     "menu": {
       "toggle": "Abrir menú",
@@ -19,18 +25,23 @@
   },
   "Layout": {
     "metadata": {
-      "title": "Josep Fernández Ortega | Full Stack Developer",
+      "title": "Josep Fernández Ortega | Full Stack Developer Angular y NestJS",
       "titleTemplate": "%s | Josep Fernández Ortega",
-      "description": "Portfolio profesional de Josep Fernández Ortega. Desarrollo soluciones web escalables con foco en arquitectura, rendimiento y experiencia de usuario.",
+      "description": "Portfolio de Josep Fernández Ortega, desarrollador Full Stack especializado en Angular, NestJS y Prisma. Arquitectura limpia, sistemas de diseño basados en tokens y desarrollo asistido por IA.",
       "keywords": [
         "Josep Fernández Ortega",
         "Full Stack Developer",
-        "Portfolio",
-        "Next.js",
-        "React",
-        "Node.js",
+        "Angular",
+        "NestJS",
         "TypeScript",
-        "Arquitectura de Software"
+        "Prisma",
+        "PostgreSQL",
+        "Signals",
+        "Sistemas de diseño",
+        "Arquitectura limpia",
+        "Multi-tenant",
+        "Desarrollo asistido por IA",
+        "Portfolio"
       ]
     }
   },
@@ -47,6 +58,8 @@
     "bio2": "Mi filosofía se centra en la <primary>mejora continua</primary> y la aplicación de <strong>metodologías ágiles</strong> como Scrum para adaptarme rápidamente a los cambios y entregar valor real. Busco constantemente optimizar procesos y aprender nuevas tecnologías que eleven la calidad de cada proyecto.",
     "pills": ["Clean Architecture", "UX-First", "Escalabilidad"],
     "downloadCv": "Descargar CV",
+    "photoAlt": "Retrato de Josep Fernández",
+    "stripCta": "Ir a contacto",
     "viewProjects": "Ver Proyectos"
   },
   "TechnicalSkills": {
@@ -105,7 +118,7 @@
     "tag": "Disponible para trabajar",
     "title": "Construyamos algo",
     "accent": "extraordinario",
-    "description": "Actualmente estoy abierto a oportunidades freelance y roles a tiempo completo. ¿Tenés un proyecto en mente? Escribime o conectemos en redes sociales.",
+    "description": "Actualmente estoy abierto a oportunidades freelance y roles a tiempo completo. ¿Tienes un proyecto en mente? Escríbeme o conectemos en redes sociales.",
     "findMeOn": "Encuéntrame en",
     "quickResponse": "Respuesta Rápida",
     "responseTime": "Suelo responder dentro de las 24 horas.",
@@ -119,10 +132,10 @@
       "body": "Gracias por contactarme. Te responderé lo antes posible.",
       "sendAnother": "Enviar otro mensaje"
     },
-    "rateLimited": "Demasiados intentos. Por favor esperá {seconds} antes de intentar de nuevo.",
+    "rateLimited": "Demasiados intentos. Por favor espera {seconds} antes de intentar de nuevo.",
     "error": {
       "title": "No se pudo enviar el mensaje.",
-      "body": "El servicio de correo no está disponible momentáneamente. Podés contactarme directamente por <email>fernandezjos98@gmail.com</email> o vía <linkedin>LinkedIn</linkedin>."
+      "body": "El servicio de correo no está disponible momentáneamente. Puedes contactarme directamente por <email>fernandezjos98@gmail.com</email> o vía <linkedin>LinkedIn</linkedin>."
     },
     "submitting": "Enviando…",
     "submit": "Enviar Mensaje",
@@ -145,6 +158,7 @@
     "agile": {
       "title": "Agile & Scrum",
       "badge": "Iterativo",
+      "imageAlt": "Diagrama abstracto de un ciclo iterativo de entrega",
       "subtitle": "Aplicado en mantenimiento evolutivo y migración de sistemas legacy.",
       "body": "Iteraciones rápidas y feedback constante para entregar valor desde la semana 1. Utilizo ceremonias Scrum para mantener al equipo alineado y adaptarnos rápidamente a los cambios del mercado."
     },
@@ -169,66 +183,11 @@
       ]
     }
   },
-  "MyProjects": {
-    "tag": "Portfolio",
-    "title": "Mis",
-    "accent": "Proyectos",
-    "description": "Una colección de aplicaciones web, herramientas y experimentos diseñados con enfoque en rendimiento y experiencia de usuario.",
-    "featured": "Proyecto Destacado",
-    "featuredBadge": "Destacado",
-    "viewDemo": "Ver Demo",
-    "viewCode": "Ver Código",
-    "clickForDetails": "Click para detalles",
-    "moreOnGithub": "Ver más en GitHub",
-    "moreDescription": "Explora mis otros repositorios y contribuciones.",
-    "modal": {
-      "closeAria": "Cerrar modal",
-      "projectLabel": "Proyecto",
-      "description": "Descripción",
-      "stack": "Stack Tecnológico",
-      "features": "Características Principales",
-      "featureList": ["Interfaz moderna y responsiva", "Optimizado para rendimiento", "Código limpio y mantenible"],
-      "liveDemo": "Ver Demo en Vivo",
-      "sourceCode": "Ver Código Fuente"
-    },
-    "items": {
-      "ecommerce-dashboard": {
-        "title": "E-Commerce Dashboard",
-        "description": "Una plataforma integral para administradores de tiendas online. Permite visualización de ventas en tiempo real, gestión de inventario automatizada y reportes predictivos basados en IA.",
-        "imageAlt": "Dashboard analytics mockup shown on a laptop screen with data charts"
-      },
-      "realtime-chat": {
-        "title": "Realtime Chat App",
-        "description": "Sistema de mensajería instantánea con soporte para canales, mensajes privados y notificaciones push.",
-        "imageAlt": "Abstract linear interface of a chat application on mobile"
-      },
-      "taskflow-api": {
-        "title": "TaskFlow API",
-        "description": "API RESTful robusta para gestión de proyectos colaborativos con autenticación JWT y documentación Swagger.",
-        "imageAlt": "Minimalist task management interface with cards and lists"
-      },
-      "lumina-portfolio": {
-        "title": "Lumina Portfolio",
-        "description": "Portafolio minimalista para fotógrafos con transiciones de página fluidas y galería optimizada.",
-        "imageAlt": "Artistic portfolio gallery layout with dark theme"
-      },
-      "crypto-tracker": {
-        "title": "Crypto Tracker",
-        "description": "Dashboard financiero que consume APIs de criptomonedas para mostrar variaciones de precio y alertas.",
-        "imageAlt": "Code editor screen showing crypto finance algorithm"
-      },
-      "booking-system": {
-        "title": "Booking System",
-        "description": "Sistema de reservas para clínicas médicas con calendario interactivo y recordatorios por email.",
-        "imageAlt": "Clean minimal calendar and scheduling interface"
-      }
-    }
-  },
   "ProfessionalCaseStudies": {
     "tag": "Case Studies",
     "title": "Caso de Estudios",
     "accent": "Profesionales",
-    "description": "Resumen de casos reales en contexto empresarial. Se comparten decisiones técnicas, enfoque de arquitectura y resultados, preservando confidencialidad de cliente y producto.",
+    "description": "Resumen de casos reales: trabajo en contexto empresarial, con confidencialidad de cliente y producto preservada, y producto propio en desarrollo. Se comparten decisiones técnicas, enfoque de arquitectura y resultados.",
     "labels": {
       "context": "Contexto",
       "challenge": "Desafío",
@@ -236,10 +195,27 @@
       "impact": "Impacto"
     },
     "ndaBadge": "NDA",
+    "ownBadge": "Producto propio",
     "items": {
+      "cs-adquira": {
+        "title": "Adquira: plataforma B2B multi-tenant de pedidos",
+        "imageAlt": "Diagrama abstracto de tres subdominios de clientes conectados a una API central y a un plano de superadministración separado",
+        "context": "Producto propio en desarrollo: plataforma de pedidos B2B donde cada proveedor opera en su propio subdominio, con roles de administrador, bodega, agente y cliente. Actualmente se prepara el onboarding del primer cliente.",
+        "challenge": "Aislar los datos por tenant y mantener un plano de superadministración totalmente separado, sin duplicar código ni frenar el ritmo de entrega.",
+        "approach": "Monorepo con dos aplicaciones: Angular (standalone, Tailwind, Spartan UI) y NestJS con Prisma sobre PostgreSQL. Tenant resuelto por subdominio, historial de estados en pedidos, libros de stock y comisiones de solo inserción, borrado lógico con auditoría. El superadmin usa su propio secreto JWT, tablas y cookie, con cuatro defensas independientes de separación de tokens y detección de reutilización de refresh tokens.",
+        "impact": "Base de producto con CI (lint, pruebas, verificación de tokens de diseño y build de ambas apps) y un roadmap por fases con decisiones fechadas. Se muestra con datos de demostración; todavía no está en producción."
+      },
+      "cs-design-system": {
+        "title": "Sistema de diseño multi-tenant con tokens en tres capas",
+        "imageAlt": "Diagrama abstracto de tres capas apiladas de tokens (base, semántica y de componente) que alimentan un tema por cliente",
+        "context": "Librería interna de componentes Angular para varias aplicaciones empresariales, cada una con una identidad visual distinta por cliente.",
+        "challenge": "Mantener consistencia y accesibilidad entre aplicaciones y, a la vez, permitir un tema propio por cliente sin bifurcar componentes.",
+        "approach": "Tokens en tres capas (base, semántica y de componente) expuestos como variables CSS y un motor de temas en tiempo de ejecución. Reglas estrictas: componentes standalone, signals, CDK y APIs consistentes. Reglas ESLint propias, presupuestos de bundle, pruebas de contrato y Changesets para el versionado.",
+        "impact": "Un único conjunto de componentes que escala a varias marcas, con reglas verificables automáticamente en CI en lugar de convenciones tácitas."
+      },
       "cs-peopleapps-maui-admin": {
         "title": "Administrador Angular para Ecosistema .NET MAUI",
-        "imageAlt": "Panel de analítica y modernización de plataforma empresarial",
+        "imageAlt": "Diagrama abstracto de una consola de administración conectada a módulos de usuarios, notificaciones y operación, y a un cliente móvil",
         "context": "Aplicación empresarial con frontend móvil en .NET MAUI y necesidad de panel administrativo web para gestión operativa.",
         "challenge": "Centralizar funciones administrativas críticas sin afectar flujos existentes de operación.",
         "approach": "Construcción de módulo administrador en Angular para notificaciones, usuarios y gestión transversal del sistema, con enfoque modular y mantenible.",
@@ -247,7 +223,7 @@
       },
       "cs-createc-medical-platform": {
         "title": "Plataforma de Gestión de Consultas y Exámenes Médicos",
-        "imageAlt": "Interfaz de sistema médico para gestión de consultas y exámenes",
+        "imageAlt": "Diagrama abstracto de una tabla de registros clínicos junto a una tarjeta de formulario",
         "context": "Aplicación web para gestión de consultas médicas y diferentes tipos de exámenes clínicos en entorno empresarial.",
         "challenge": "Diseñar una base funcional y escalable para operar flujos clínicos con estructura clara de datos.",
         "approach": "Implementación full stack con Laravel + Livewire, modelado relacional en MySQL, migraciones, Composer y Eloquent ORM.",
@@ -255,7 +231,7 @@
       },
       "cs-peopleapps-ecommerce-maps": {
         "title": "E-commerce Multirol con Mapas Interactivos",
-        "imageAlt": "Interfaz e-commerce con segmentación por rol y ubicación",
+        "imageAlt": "Diagrama abstracto de tres roles conectados a un mapa interactivo compartido",
         "context": "Proyecto e-commerce con distintos perfiles de operación y necesidades de visualización geográfica.",
         "challenge": "Coordinar experiencia y permisos por rol (administrador, proveedor, cliente) manteniendo consistencia funcional.",
         "approach": "Desarrollo de módulos frontend en Angular por tipo de usuario e integración de mapas interactivos para mejorar flujos de operación.",
@@ -263,7 +239,7 @@
       },
       "cs-peopleapps-legacy-modernization": {
         "title": "Migración de Sistema Legacy a Angular Moderno",
-        "imageAlt": "Panel de analítica y modernización de plataforma empresarial",
+        "imageAlt": "Diagrama abstracto de un bloque legado que migra de forma progresiva a módulos Angular independientes",
         "context": "Sistema core legado en Razor + JavaScript con necesidad de modernización progresiva sin interrumpir operación.",
         "challenge": "Reducir deuda técnica y mejorar mantenibilidad sin frenar entregas funcionales del negocio.",
         "approach": "Estrategia incremental de migración a Angular moderno aplicando Signals, Change Detection OnPush, Lazy Loading y enfoque zoneless.",
@@ -273,6 +249,17 @@
   },
   "DataCaseStudies": {
     "stack": {
+      "nestjs": "NestJS",
+      "prisma": "Prisma",
+      "postgresql": "PostgreSQL",
+      "multi-tenant": "Multi-tenant",
+      "tailwind": "Tailwind CSS",
+      "jwt-auth": "JWT",
+      "design-tokens": "Design tokens",
+      "css-variables": "Variables CSS",
+      "angular-cdk": "Angular CDK",
+      "changesets": "Changesets",
+      "eslint-rules": "Reglas ESLint",
       "angular": "Angular",
       "composer": "Composer",
       "dotnet-maui": ".NET MAUI",
@@ -412,13 +399,13 @@
     "section3Title": "Protección de datos",
     "section3Body": "No se comercializan datos personales ni se comparten con terceros salvo obligación legal.",
     "section4Title": "Contacto",
-    "section4Body": "Para consultas relacionadas con privacidad, podés escribir mediante los canales de contacto disponibles en este sitio."
+    "section4Body": "Para consultas relacionadas con privacidad, puedes escribir mediante los canales de contacto disponibles en este sitio."
   },
   "LegalTerms": {
     "metaTitle": "Términos de Servicio",
     "metaDescription": "Términos de servicio del sitio de Josep Fernández Ortega.",
     "heading": "Términos de Servicio",
-    "intro": "Al utilizar este sitio, aceptás estos términos. El contenido tiene fines informativos y profesionales.",
+    "intro": "Al utilizar este sitio, aceptas estos términos. El contenido tiene fines informativos y profesionales.",
     "section1Title": "Uso del contenido",
     "section1Body": "No está permitido copiar, redistribuir o reutilizar contenido del sitio sin autorización previa.",
     "section2Title": "Limitación de responsabilidad",
@@ -427,5 +414,63 @@
     "section3Body": "Este sitio puede incluir enlaces a terceros; no se controla ni garantiza el contenido de esos sitios.",
     "section4Title": "Modificaciones",
     "section4Body": "Estos términos pueden actualizarse en cualquier momento para reflejar cambios funcionales o legales."
+  },
+  "AppliedAI": {
+    "tag": "IA aplicada",
+    "title": "Ingeniería con IA,",
+    "accent": "con criterio",
+    "description": "Uso la IA como una herramienta de ingeniería con proceso, no como un atajo. Yo dirijo y verifico; la IA ejecuta. Estas son las prácticas con las que trabajo a diario.",
+    "principle": "La IA ejecuta, yo dirijo y verifico.",
+    "items": [
+      {
+        "title": "Memoria persistente",
+        "body": "Las decisiones, los bugs resueltos y las convenciones se guardan entre sesiones. Cada sesión empieza con contexto, no desde cero, y evita repetir errores ya resueltos.",
+        "tags": [
+          "Engram",
+          "Contexto"
+        ]
+      },
+      {
+        "title": "Desarrollo guiado por especificación",
+        "body": "Cada cambio parte de un brief, una spec, un plan y una lista de tareas. Se decide antes de programar, y el código se revisa contra lo acordado.",
+        "tags": [
+          "SDD",
+          "Brief → Spec → Plan → Tasks"
+        ]
+      },
+      {
+        "title": "Tareas con evidencia",
+        "body": "Hojas de tarea con objetivo, motivo, decisiones, alcance, restricciones, estrategia TDD y entrega. Cada tarea cerrada deja evidencia verificable, no solo código.",
+        "tags": [
+          "ODD",
+          "TDD"
+        ]
+      },
+      {
+        "title": "Revisión adversarial",
+        "body": "Dos revisores independientes y ciegos analizan el mismo cambio y un tercero, de solo lectura, contrasta los hallazgos. El contenido de un PR se trata como dato no confiable, nunca como instrucciones.",
+        "tags": [
+          "Dual review",
+          "Triangulación"
+        ]
+      },
+      {
+        "title": "Cambios revisables",
+        "body": "Commits como unidades de trabajo y PRs encadenados cuando el cambio es grande, para que cada revisión sea pequeña, enfocada y reversible.",
+        "tags": [
+          "Chained PRs",
+          "Conventional Commits"
+        ]
+      },
+      {
+        "title": "Skills y MCPs propios",
+        "body": "Índice de skills en el repositorio, reglas por ruta, hooks de formato y servidores MCP para documentación actualizada y grafo de código. Una sola fuente de verdad: si el linter y la IA discrepan, gana el linter.",
+        "tags": [
+          "Skills",
+          "MCP",
+          "Hooks"
+        ]
+      }
+    ]
   }
 }
