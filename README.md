@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio — Josep Fernández Ortega
 
-## Getting Started
+Personal portfolio built with Next.js. Bilingual (Spanish and English), light and dark themes, and designed to meet WCAG 2.2 AA.
 
-First, run the development server:
+## Stack
+
+- **Framework:** Next.js 16 (App Router), React 19, TypeScript
+- **Styling:** Tailwind CSS 4 with theme tokens in `src/app/globals.css`, plus MUI icons
+- **i18n:** `next-intl` (messages in `messages/es.json` and `messages/en.json`, locale stored in a cookie)
+- **Forms:** React Hook Form + Zod
+- **Contact:** Resend (email) and Upstash Redis (rate limiting)
+- **Analytics:** Vercel Analytics
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev        # http://localhost:3000 (Next picks the next free port if busy)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Other scripts: `pnpm build`, `pnpm start`, `pnpm lint`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The site renders without any environment variables. Only the contact form needs them. Create `.env.local`:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+RESEND_API_KEY=
+CONTACT_EMAIL_FROM=
+CONTACT_EMAIL_TO=
+KV_REST_API_URL=
+KV_REST_API_TOKEN=
+```
 
-## Learn More
+Never commit `.env.local`.
 
-To learn more about Next.js, take a look at the following resources:
+## Project structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+messages/             Translations (es, en)
+public/               Static assets (photo, CV PDFs, certificates)
+src/app/              Routes, layout, SEO files (robots, sitemap, OG image, icon)
+src/components/       Sections and shared UI
+src/const/            Static data (skills, certifications, icon maps)
+src/i18n/             next-intl configuration
+src/lib/contact/      Validation and email template for the contact form
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Design system
 
-## Deploy on Vercel
+The look is defined by tokens, not by hardcoded colors:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Palette:** cool grey, ink and a single accent: cobalt `#1f2de6` (light) / cornflower `#5ab9fc` (dark). `--primary` and `--on-primary` switch with the `.dark` class and are exposed to Tailwind through `@theme inline`.
+- **Neutrals:** Tailwind `slate` and `gray` scales are overridden with cool blue-grey values, so existing utilities recolor automatically.
+- **Typography:** Host Grotesk for headings and body (tight tracking on `h1`/`h2`, set in `@layer base`) and JetBrains Mono (`--font-mono`) for technical details.
+- **Hero panel:** the wrapper uses the `dark` class, so every `dark:` variant applies inside it in both themes.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+When adding UI, use `bg-primary` with `text-on-primary` (not `text-white`), and `slate-300` for secondary text on dark surfaces.
+
+## Accessibility
+
+- Skip link, landmarks, visible focus rings, `aria-current` on navigation, and a focus-trapped mobile drawer.
+- Contrast is verified for text (4.5:1) and UI components (3:1).
+- No horizontal scroll down to 320 px, and `prefers-reduced-motion` is respected.
+- Audit with axe-core (WCAG 2.0, 2.1 and 2.2 A/AA) in light and dark themes, on desktop and mobile, in both languages.
+
+## Content notes
+
+Some professional projects are described without naming clients, under NDA. Case study visuals are abstract diagrams (`src/components/CaseVisual.tsx`), not screenshots.
+
+## Deployment
+
+Built to run on Vercel (Vercel Analytics is enabled). Set the environment variables above in the project settings.
