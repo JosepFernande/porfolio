@@ -47,7 +47,7 @@ export default function Footer() {
             <a
               aria-label="LinkedIn"
               className="group relative flex items-center justify-center w-12 h-12 rounded-sm border border-slate-200 dark:border-slate-700 hover:border-primary transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background-light dark:focus-visible:ring-offset-background-dark"
-              href="https://www.linkedin.com/in/josep-fern%C3%A1ndez-a84174247/"
+              href="https://www.linkedin.com/in/josep-fernandez"
               target="_blank"
               rel="noopener noreferrer"
             >

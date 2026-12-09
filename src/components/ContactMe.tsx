@@ -137,7 +137,7 @@ export default function ContactMe() {
               <a
                 aria-label="LinkedIn"
                 className="group flex items-center gap-3 px-5 py-3 rounded-sm bg-white dark:bg-surface-dark border border-slate-200 dark:border-slate-700 hover:border-primary dark:hover:border-primary transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background-light dark:focus-visible:ring-offset-background-dark"
-                href="https://www.linkedin.com/in/josep-fern%C3%A1ndez-a84174247/"
+                href="https://www.linkedin.com/in/josep-fernandez"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -370,7 +370,7 @@ export default function ContactMe() {
                       ),
                       linkedin: (chunks) => (
                         <a
-                          href="https://www.linkedin.com/in/josep-fern%C3%A1ndez-a84174247/"
+                          href="https://www.linkedin.com/in/josep-fernandez"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="underline font-semibold hover:text-primary"
