@@ -30,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
 
   return {
-    metadataBase: new URL("https://josepfernandez.dev"),
+    metadataBase: new URL("https://fernandezjosep.dev"),
     title: {
       default: t("title"),
       template: t("titleTemplate"),
@@ -46,7 +46,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       type: "website",
       locale: locale === "es" ? "es_ES" : "en_US",
-      url: "https://josepfernandez.dev",
+      url: "https://fernandezjosep.dev",
       siteName: "Josep Fernández Ortega Portfolio",
       title: t("title"),
       description: t("description"),
@@ -97,11 +97,11 @@ export default async function RootLayout({
               "@type": "Person",
               name: "Josep Fernández Ortega",
               jobTitle: "Full Stack Developer",
-              url: "https://josepfernandez.dev",
+              url: "https://fernandezjosep.dev",
               knowsAbout: ["Angular", "NestJS", "TypeScript", "Prisma", "PostgreSQL"],
               sameAs: [
                 "https://github.com/JosepFernande",
-                "https://www.linkedin.com/in/josep-fern%C3%A1ndez-a84174247/",
+                "https://www.linkedin.com/in/josep-fernandez",
               ],
             }),
           }}

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const BASE_URL = "https://josepfernandez.dev";
+const BASE_URL = "https://fernandezjosep.dev";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
