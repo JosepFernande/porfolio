@@ -1,12 +1,5 @@
 import { EastOutlined, FileDownloadOutlined } from "@mui/icons-material";
-import {
-  Angular,
-  JavaScript,
-  NestJS,
-  NextJs,
-  NodeJs,
-  React,
-} from "developer-icons";
+import { Angular, NestJS, PostgreSQL, Prisma, TypeScript } from "developer-icons";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import Link from "next/link";
@@ -16,13 +9,13 @@ import { cvHref } from "@/const/cv";
 export default async function AboutMe() {
   const t = await getTranslations("AboutMe");
   const locale = await getLocale();
+  // The stack Josep is hired for (PRODUCT.md): keep in sync with the CV.
   const habilities = [
-    { htitle: "JavaScript", HIcon: JavaScript },
-    { htitle: "React", HIcon: React },
-    { htitle: "Next.js", HIcon: NextJs },
-    { htitle: "Node.js", HIcon: NodeJs },
     { htitle: "Angular", HIcon: Angular },
-    { htitle: "NestJs", HIcon: NestJS },
+    { htitle: "NestJS", HIcon: NestJS },
+    { htitle: "TypeScript", HIcon: TypeScript },
+    { htitle: "Prisma", HIcon: Prisma },
+    { htitle: "PostgreSQL", HIcon: PostgreSQL },
   ];
 
   return (
