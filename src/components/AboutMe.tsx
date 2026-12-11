@@ -86,7 +86,7 @@ export default async function AboutMe() {
         </div>
       </div>
 
-      <div className="lg:col-span-12 order-3 border-y border-slate-200 dark:border-slate-700 py-5 flex flex-wrap items-center gap-x-10 gap-y-4">
+      <div className="lg:col-span-12 order-3 border-t border-slate-200 dark:border-slate-700 py-5 flex flex-wrap items-center gap-x-10 gap-y-4">
         <p className="ed-label text-slate-500 dark:text-slate-300">
           {t("focusLabel")} — <span className="text-gray-900 dark:text-white">{t("focusValue")}</span>
         </p>
