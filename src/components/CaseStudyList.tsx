@@ -16,17 +16,14 @@ interface CaseStudyCopy {
 
 interface CaseStudyListProps {
   readonly studies: readonly CaseStudy[];
-  /** h3 under a home section's h2; h2 when the list sits under a page h1. */
-  readonly titleLevel?: "h2" | "h3";
 }
 
 const FIELDS = ["context", "challenge", "approach", "impact"] as const;
 
-export default async function CaseStudyList({ studies, titleLevel = "h3" }: CaseStudyListProps) {
+export default async function CaseStudyList({ studies }: CaseStudyListProps) {
   const t = await getTranslations("ProfessionalCaseStudies");
   const tData = await getTranslations("DataCaseStudies");
   const items = raw<Record<string, CaseStudyCopy>>(t, "items");
-  const Title = titleLevel;
 
   return (
     <div className="flex flex-col">
@@ -64,9 +61,9 @@ export default async function CaseStudyList({ studies, titleLevel = "h3" }: Case
             </div>
 
             <div className="lg:col-span-7 flex flex-col gap-8">
-              <Title className="font-(family-name:--font-heading) text-4xl md:text-5xl leading-[1.05] text-gray-900 dark:text-white">
+              <h3 className="font-(family-name:--font-heading) text-4xl md:text-5xl leading-[1.05] text-gray-900 dark:text-white">
                 {cs?.title ?? item.id}
-              </Title>
+              </h3>
 
               <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6 text-sm md:text-base leading-relaxed">
                 {FIELDS.map((field) => (

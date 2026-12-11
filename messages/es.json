@@ -252,9 +252,11 @@
     "metaTitle": "Proyectos",
     "metaDescription": "Todos los casos de estudio: producto propio y trabajo para clientes, con las decisiones técnicas, la arquitectura y los resultados de cada uno.",
     "tag": "Proyectos",
-    "title": "Todos los",
+    "title": "Índice de",
     "accent": "proyectos",
-    "description": "Casos reales de trabajo para clientes, con la confidencialidad preservada, y producto propio en desarrollo. Cada uno resume contexto, desafío, enfoque e impacto."
+    "description": "Casos reales de trabajo para clientes, con la confidencialidad preservada, y producto propio en desarrollo. Cada uno resume contexto, desafío, enfoque e impacto.",
+    "stats": "{total} proyectos · {own} propio · {client} para clientes",
+    "detailsToggle": "Ver desafío y enfoque"
   },
   "DataCaseStudies": {
     "stack": {

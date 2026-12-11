@@ -252,9 +252,11 @@
     "metaTitle": "Projects",
     "metaDescription": "Every case study: own product and client work, with the technical decisions, architecture and results behind each one.",
     "tag": "Projects",
-    "title": "All",
-    "accent": "projects",
-    "description": "Real client work, with confidentiality preserved, and an own product in development. Each one covers context, challenge, approach and impact."
+    "title": "Project",
+    "accent": "index",
+    "description": "Real client work, with confidentiality preserved, and an own product in development. Each one covers context, challenge, approach and impact.",
+    "stats": "{total} projects · {own} own · {client} for clients",
+    "detailsToggle": "See challenge and approach"
   },
   "DataCaseStudies": {
     "stack": {

@@ -8,8 +8,6 @@ interface SectionHeaderProps {
     index?: string;
     /** Single-column layout, for headers placed inside a narrow column. */
     stacked?: boolean;
-    /** Heading level: h2 for home sections, h1 when the header opens its own page. */
-    level?: "h1" | "h2";
 }
 
 export default function SectionHeader({
@@ -20,9 +18,7 @@ export default function SectionHeader({
     titleId,
     index,
     stacked = false,
-    level = "h2",
 }: SectionHeaderProps) {
-    const Heading = level;
     return (
         <Reveal
             as="header"
@@ -34,7 +30,7 @@ export default function SectionHeader({
                     {index ? <span aria-hidden="true" className="h-px w-10 bg-primary" /> : null}
                     <span>{tag}</span>
                 </p>
-                <Heading
+                <h2
                     id={titleId}
                     className={`leading-[0.98] text-gray-900 dark:text-white ${
                         stacked ? "text-5xl md:text-6xl" : "text-5xl md:text-6xl lg:text-7xl"
@@ -42,7 +38,7 @@ export default function SectionHeader({
                 >
                     {title}
                     {accent ? <em className="text-primary not-italic font-normal italic"> {accent}</em> : null}
-                </Heading>
+                </h2>
             </div>
             {description ? (
                 <p

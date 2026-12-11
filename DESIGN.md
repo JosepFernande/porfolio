@@ -212,13 +212,16 @@ Hairline-boxed mono tags.
 - **Link tiles** (social links): Paper White sheet, 1px Rule border, 2px radius; border turns Ember on hover.
 
 ### Navigation
-A broadsheet masthead: sticky, 64px tall, translucent Paper with a bottom rule. Wordmark in the serif at 1.875rem with an Ember mark; the role in a mono label. Eight destinations grouped into five items with two dropdowns (Profile, Method) at xl; below xl, a focus-trapped drawer. Active state uses `aria-current` plus Ember.
+A broadsheet masthead: sticky, 64px tall, translucent Paper with a bottom rule. Wordmark in the serif at 1.875rem with an Ember mark; the role in a mono label. Eight destinations grouped into five items with two dropdowns (Track record, Profile) at xl; below xl, a focus-trapped drawer. Active state uses `aria-current` plus Ember.
 
 ### Section Header (signature)
 Mono Ember label (`01 ── Expertise`), serif headline with an italic Ember accent word, and a muted standfirst in the right 5 columns. Every section opens with it.
 
 ### Case Study Row (signature)
 A ruled 12-column row: serif Ember numeral and an accent chip above an abstract diagram on the Ink Panel (4:3), then the serif title and a 2-column grid of Context / Challenge / Approach / Impact, each opened by a hairline rule, closed by a row of chips. The diagram scales 1.03 on row hover.
+
+### Project Index (`/proyectos`)
+The catalogue page reads as a supplement, not as another home section. It opens with a masthead: a mono label row (section tag left, project counts right) over a 2px ink rule, then an oversized serif `h1` (up to 8rem) with an italic Ember accent and the standfirst offset to the right columns. Below, entries sit in a two-column ruled grid (one column under md): a 16:9 diagram, a mono Ember index and status chip, the serif title, the context as body copy, the impact behind a 2px Ember left rule, and challenge and approach folded into a native `<details>` disclosure (mono label with a plus that turns 45° when open). The home shows only `featured` case studies as full rows and links here.
 
 ### Diagram Panel (`CaseVisual`)
 Abstract SVG diagrams on Ink Panel, stroked in Ember Night at 2px, round caps. Always carries `role="img"` and a descriptive label. Never a screenshot.
