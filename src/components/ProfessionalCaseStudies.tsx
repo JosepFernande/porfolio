@@ -9,7 +9,7 @@ import { CASE_STUDIES, FEATURED_CASE_STUDIES } from "@/const/case-studies.data";
 export default async function ProfessionalCaseStudies() {
   const t = await getTranslations("ProfessionalCaseStudies");
   return (
-    <section aria-labelledby="case-studies-title" className="w-full flex flex-col gap-14">
+    <section aria-labelledby="case-studies-title" className="w-full flex flex-col gap-8 md:gap-10">
       <SectionHeader
         index="01"
         tag={t("tag")}

@@ -33,7 +33,7 @@ export default function SectionHeader({
                 <h2
                     id={titleId}
                     className={`leading-[0.98] text-gray-900 dark:text-white ${
-                        stacked ? "text-5xl md:text-6xl" : "text-5xl md:text-6xl lg:text-7xl"
+                        stacked ? "text-4xl md:text-6xl" : "text-4xl md:text-6xl lg:text-7xl"
                     }`}
                 >
                     {title}

@@ -17,7 +17,7 @@ export default async function TechnicalSkill() {
         >
     >(t, "items");
     return (
-        <section aria-labelledby="habilidades-title" className="w-full flex flex-col gap-14">
+        <section aria-labelledby="habilidades-title" className="w-full flex flex-col gap-8 md:gap-10">
             <SectionHeader
                 index="04"
                 tag={t("tag")}
@@ -27,7 +27,7 @@ export default async function TechnicalSkill() {
                 titleId="habilidades-title"
             />
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8 md:gap-y-12">
                 {TECHNICAL_SKILLS.map((skill, i) => {
                     const Icon = skill.icon;
                     const item = items[skill.id];
@@ -37,7 +37,7 @@ export default async function TechnicalSkill() {
                             as="article"
                             index={i % 4}
                             key={skill.id}
-                            className="group flex flex-col gap-5 border-t-2 border-gray-900 dark:border-white pt-5"
+                            className="group flex flex-col gap-3 md:gap-5 border-t-2 border-gray-900 dark:border-white pt-5"
                         >
                             <div className="flex items-center justify-between text-primary">
                                 <span className="ed-label">{String(i + 1).padStart(2, "0")}</span>

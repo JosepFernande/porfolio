@@ -33,13 +33,13 @@ export default async function CaseStudyList({ studies }: CaseStudyListProps) {
           <Reveal
             as="article"
             key={item.id}
-            className="group grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 py-12 border-t border-slate-200 dark:border-slate-700 first:border-t-2 first:border-gray-900 dark:first:border-white"
+            className="group grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 py-8 md:py-10 border-t border-slate-200 dark:border-slate-700 first:border-t-2 first:border-gray-900 dark:first:border-white"
           >
             <div className="lg:col-span-5 flex flex-col gap-6">
               <div className="flex items-start justify-between gap-4">
                 <span
                   aria-hidden="true"
-                  className="font-(family-name:--font-heading) text-7xl leading-none text-primary"
+                  className="font-(family-name:--font-heading) text-5xl md:text-7xl leading-none text-primary"
                 >
                   {String(index + 1).padStart(2, "0")}
                 </span>
@@ -51,7 +51,7 @@ export default async function CaseStudyList({ studies }: CaseStudyListProps) {
                   <span className="ed-chip ed-chip-accent shrink-0">{t("ownBadge")}</span>
                 )}
               </div>
-              <div className="relative aspect-4/3 overflow-hidden">
+              <div className="relative aspect-4/3 overflow-hidden hidden md:block">
                 <CaseVisual
                   variant={item.visual}
                   label={cs?.imageAlt ?? ""}
@@ -60,12 +60,12 @@ export default async function CaseStudyList({ studies }: CaseStudyListProps) {
               </div>
             </div>
 
-            <div className="lg:col-span-7 flex flex-col gap-8">
-              <h3 className="font-(family-name:--font-heading) text-4xl md:text-5xl leading-[1.05] text-gray-900 dark:text-white">
+            <div className="lg:col-span-7 flex flex-col gap-6 md:gap-8">
+              <h3 className="font-(family-name:--font-heading) text-3xl md:text-5xl leading-[1.05] text-gray-900 dark:text-white">
                 {cs?.title ?? item.id}
               </h3>
 
-              <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6 text-sm md:text-base leading-relaxed">
+              <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 md:gap-y-6 text-sm md:text-base leading-relaxed">
                 {FIELDS.map((field) => (
                   <div key={field} className="border-t border-slate-200 dark:border-slate-700 pt-3">
                     <dt

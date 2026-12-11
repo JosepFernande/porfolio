@@ -333,6 +333,8 @@
     "description": "Validación de conocimientos técnicos, frameworks modernos y metodologías ágiles.",
     "viewCredential": "Ver Credencial",
     "downloadFullCv": "Descargar CV Completo",
+    "showAll": "Ver todas ({count})",
+    "showLess": "Ver menos",
     "filters": {
       "all": "Todas",
       "agile": "Ágiles",

@@ -5,17 +5,21 @@ import {
   CERTIFICATIONS,
   type CertificationCategory,
 } from "@/const/certifications.data";
-import { FileDownloadOutlined } from "@mui/icons-material";
+import { ExpandLessOutlined, ExpandMoreOutlined, FileDownloadOutlined } from "@mui/icons-material";
 import { useState, type CSSProperties } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { cvHref } from "@/const/cv";
 import { raw } from "@/lib/i18n-helpers";
 import SectionHeader from "./SectionHeader";
 
+/** Rows shown before "show all": keeps the home page within its scan budget. */
+const VISIBLE_ROWS = 4;
+
 export default function Certification() {
   const t = useTranslations("Certifications");
   const locale = useLocale();
   const [filter, setFilter] = useState<CertificationCategory>("all");
+  const [expanded, setExpanded] = useState(false);
 
   const certItems = raw<
     Record<
@@ -28,9 +32,13 @@ export default function Certification() {
     filter === "all"
       ? CERTIFICATIONS
       : CERTIFICATIONS.filter((c) => c.category === filter);
+  const hiddenCount = Math.max(filteredCertifications.length - VISIBLE_ROWS, 0);
+  const visibleCertifications = expanded
+    ? filteredCertifications
+    : filteredCertifications.slice(0, VISIBLE_ROWS);
 
   return (
-    <section className="w-full flex flex-col gap-14">
+    <section className="w-full flex flex-col gap-8 md:gap-10">
       <SectionHeader
         index="06"
         tag={t("tag")}
@@ -62,8 +70,8 @@ export default function Certification() {
         </div>
 
         {/* Ledger */}
-        <ul key={filter}>
-          {filteredCertifications.map((cert, i) => {
+        <ul id="certifications-list" key={filter}>
+          {visibleCertifications.map((cert, i) => {
             const CardIcon = CERTIFICATION_ICON_MAP[cert.cardIconKey];
             const item = certItems[cert.id];
 
@@ -71,7 +79,7 @@ export default function Certification() {
               <li
                 key={cert.id}
                 style={{ "--i": Math.min(i, 5) } as CSSProperties}
-                className="t-rise group grid grid-cols-1 md:grid-cols-[6rem_minmax(0,1fr)_minmax(0,1fr)] gap-x-8 gap-y-3 py-7 border-b border-slate-200 dark:border-slate-700"
+                className="t-rise group grid grid-cols-[3rem_minmax(0,1fr)] md:grid-cols-[6rem_minmax(0,1fr)_minmax(0,1fr)] gap-x-4 md:gap-x-8 gap-y-3 py-5 border-b border-slate-200 dark:border-slate-700"
               >
                 <p className="ed-label text-primary pt-1.5">{cert.year}</p>
 
@@ -89,7 +97,7 @@ export default function Certification() {
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-4">
+                <div className="col-span-2 md:col-span-1 flex flex-col gap-4">
                   <p className="text-sm md:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
                     {item?.description ?? ""}
                   </p>
@@ -115,7 +123,23 @@ export default function Certification() {
         </ul>
       </div>
 
-      <div>
+      <div className="flex flex-wrap items-center gap-3">
+        {hiddenCount > 0 && (
+          <button
+            type="button"
+            onClick={() => setExpanded((value) => !value)}
+            aria-expanded={expanded}
+            aria-controls="certifications-list"
+            className="ed-btn-ghost"
+          >
+            {expanded ? t("showLess") : t("showAll", { count: filteredCertifications.length })}
+            {expanded ? (
+              <ExpandLessOutlined className="text-base!" aria-hidden="true" />
+            ) : (
+              <ExpandMoreOutlined className="text-base!" aria-hidden="true" />
+            )}
+          </button>
+        )}
         <a href={cvHref(locale)} download className="ed-btn">
           <FileDownloadOutlined />
           <span>{t("downloadFullCv")}</span>

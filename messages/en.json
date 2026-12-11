@@ -333,6 +333,8 @@
     "description": "Validation of technical knowledge, modern frameworks, and agile methodologies.",
     "viewCredential": "View Credential",
     "downloadFullCv": "Download Full CV",
+    "showAll": "Show all ({count})",
+    "showLess": "Show less",
     "filters": {
       "all": "All",
       "agile": "Agile",

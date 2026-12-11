@@ -7,9 +7,9 @@ import ThemeToggle from "./ThemeToggle";
 export default function Footer() {
   const t = useTranslations("Footer");
   return (
-    <footer className="w-full bg-background-light dark:bg-background-dark border-t border-slate-200 dark:border-slate-700 py-14 transition-colors duration-300">
+    <footer className="w-full bg-background-light dark:bg-background-dark border-t border-slate-200 dark:border-slate-700 py-10 md:py-14 transition-colors duration-300">
       <div className="layout-container max-w-300 mx-auto px-6 md:px-10">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-4 items-center mb-10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-4 items-center mb-8 md:mb-10">
           <div className="flex flex-col gap-2 items-center md:items-start text-center md:text-left">
             <div className="flex items-center gap-2">
               <div aria-hidden="true" className="w-2 h-2 bg-primary"></div>

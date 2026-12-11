@@ -7,7 +7,7 @@ import ProfessionalExperience from "@/components/ProfessionalExperience";
 import TechnicalSkill from "@/components/TechnicalSkill";
 import WorkFlow from "@/components/WorkFlow";
 
-const SECTION = "py-20 md:py-28 border-t border-slate-200 dark:border-slate-700";
+const SECTION = "py-12 md:py-16 border-t border-slate-200 dark:border-slate-700";
 
 export default function HomePage() {
   return (
