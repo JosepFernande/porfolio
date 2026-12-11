@@ -23,28 +23,28 @@ export type NavEntryConfig =
   | ({ readonly type: "link" } & NavLeaf)
   | {
       readonly type: "group";
-      readonly groupKey: "profile" | "method";
+      readonly groupKey: "career" | "profile";
       readonly children: readonly NavLeaf[];
     };
 
 export const NAV_ENTRIES: readonly NavEntryConfig[] = [
   { type: "link", sectionId: "inicio", i18nKey: "inicio" },
+  { type: "link", sectionId: "case-studies", i18nKey: "caseStudies" },
+  {
+    type: "group",
+    groupKey: "career",
+    children: [
+      { sectionId: "experiencia", i18nKey: "experiencia" },
+      { sectionId: "ia", i18nKey: "ai" },
+    ],
+  },
   {
     type: "group",
     groupKey: "profile",
     children: [
       { sectionId: "habilidades", i18nKey: "habilidades" },
-      { sectionId: "certificaciones", i18nKey: "certificaciones" },
-      { sectionId: "experiencia", i18nKey: "experiencia" },
-    ],
-  },
-  { type: "link", sectionId: "case-studies", i18nKey: "caseStudies" },
-  {
-    type: "group",
-    groupKey: "method",
-    children: [
       { sectionId: "workflow", i18nKey: "workflow" },
-      { sectionId: "ia", i18nKey: "ai" },
+      { sectionId: "certificaciones", i18nKey: "certificaciones" },
     ],
   },
   { type: "link", sectionId: "contacto", i18nKey: "contacto" },

@@ -19,7 +19,7 @@ export default async function TechnicalSkill() {
     return (
         <section aria-labelledby="habilidades-title" className="w-full flex flex-col gap-14">
             <SectionHeader
-                index="01"
+                index="04"
                 tag={t("tag")}
                 title={t("title")}
                 accent={t("accent")}

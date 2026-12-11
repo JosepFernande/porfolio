@@ -14,23 +14,23 @@ export default function HomePage() {
     <main id="inicio" className="relative w-full min-h-screen">
       <div className="max-w-300 w-full mx-auto px-6 md:px-10">
         <AboutMe />
-        <div id="habilidades" className={SECTION}>
-          <TechnicalSkill />
-        </div>
-        <div id="certificaciones" className={SECTION}>
-          <Certification />
+        <div id="case-studies" className={SECTION}>
+          <ProfessionalCaseStudies />
         </div>
         <div id="experiencia" className={SECTION}>
           <ProfessionalExperience />
         </div>
-        <div id="case-studies" className={SECTION}>
-          <ProfessionalCaseStudies />
+        <div id="ia" className={SECTION}>
+          <AppliedAI />
+        </div>
+        <div id="habilidades" className={SECTION}>
+          <TechnicalSkill />
         </div>
         <div id="workflow" className={SECTION}>
           <WorkFlow />
         </div>
-        <div id="ia" className={SECTION}>
-          <AppliedAI />
+        <div id="certificaciones" className={SECTION}>
+          <Certification />
         </div>
         <div id="contacto" className={SECTION}>
           <ContactMe />

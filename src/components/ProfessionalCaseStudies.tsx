@@ -74,7 +74,7 @@ export default async function ProfessionalCaseStudies() {
       className="w-full flex flex-col gap-14"
     >
       <SectionHeader
-        index="04"
+        index="01"
         tag={t("tag")}
         title={t("title")}
         accent={t("accent")}

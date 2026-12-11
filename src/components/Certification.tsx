@@ -32,7 +32,7 @@ export default function Certification() {
   return (
     <section className="w-full flex flex-col gap-14">
       <SectionHeader
-        index="02"
+        index="06"
         tag={t("tag")}
         title={t("title")}
         accent={t("accent")}

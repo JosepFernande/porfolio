@@ -34,7 +34,7 @@ export default async function AppliedAI() {
   return (
     <section aria-labelledby="ia-title" className="w-full flex flex-col gap-14">
       <SectionHeader
-        index="06"
+        index="03"
         tag={t("tag")}
         title={t("title")}
         accent={t("accent")}
