@@ -46,12 +46,14 @@ src/lib/contact/      Validation and email template for the contact form
 
 ## Design system
 
-The look is defined by tokens, not by hardcoded colors:
+The full system is documented in [`DESIGN.md`](DESIGN.md) (product context in [`PRODUCT.md`](PRODUCT.md)). In short, "The Engineer's Broadsheet": warm paper, ink and one accent, defined by tokens instead of hardcoded colors.
 
-- **Palette:** cool grey, ink and a single accent: cobalt `#1f2de6` (light) / cornflower `#5ab9fc` (dark). `--primary` and `--on-primary` switch with the `.dark` class and are exposed to Tailwind through `@theme inline`.
-- **Neutrals:** Tailwind `slate` and `gray` scales are overridden with cool blue-grey values, so existing utilities recolor automatically.
-- **Typography:** Host Grotesk for headings and body (tight tracking on `h1`/`h2`, set in `@layer base`) and JetBrains Mono (`--font-mono`) for technical details.
-- **Hero panel:** the wrapper uses the `dark` class, so every `dark:` variant applies inside it in both themes.
+- **Palette:** warm paper and ink with a single accent, Ember: `#b3400c` (light) / `#ff8a57` (dark). `--primary`, `--primary-hover` and `--on-primary` switch with the `.dark` class and are exposed to Tailwind through `@theme inline`.
+- **Neutrals:** Tailwind `slate` and `gray` scales are overridden with warm paper tones, so existing utilities recolor automatically.
+- **Typography:** Instrument Serif (weight 400) for `h1`/`h2` and display headings, Host Grotesk for body, and JetBrains Mono (`--font-mono`, `.ed-label`) for labels and technical details.
+- **Geometry:** radii collapse to 0–4px and shadows to a 1px hairline; depth comes from rules and tone.
+- **Components:** `.ed-btn`, `.ed-btn-ghost`, `.ed-chip` and `.ed-chip-accent` in `src/app/globals.css`.
+- **Diagram panel:** `CaseVisual` uses the `dark` class, so every `dark:` variant applies inside it in both themes.
 
 When adding UI, use `bg-primary` with `text-on-primary` (not `text-white`), and `slate-300` for secondary text on dark surfaces.
 

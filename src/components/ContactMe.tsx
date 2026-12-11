@@ -101,11 +101,11 @@ export default function ContactMe() {
       aria-labelledby="contacto-title"
       className="grow flex flex-col items-center justify-center "
     >
-      <div className="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+      <div className="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-20 items-start">
         {/* ------------------------------------------------------------------ */}
         {/* Left column — info & links                                          */}
         {/* ------------------------------------------------------------------ */}
-        <Reveal className="flex flex-col gap-8">
+        <Reveal className="flex flex-col gap-6 lg:gap-8">
           <SectionHeader
             tag={t("tag")}
             title={t("title")}

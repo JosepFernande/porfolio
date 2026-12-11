@@ -17,7 +17,7 @@ const serif = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
   style: ["normal", "italic"],
-  variable: "--font-serif",
+  variable: "--font-instrument",
 });
 
 const jetbrains = JetBrains_Mono({
@@ -70,8 +70,13 @@ export default async function RootLayout({
   setRequestLocale(locale);
   const messages = await getMessages();
 
+  // Font variables live on <html> so the :root theme tokens that reference them resolve.
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html
+      lang={locale}
+      suppressHydrationWarning
+      className={`${host.variable} ${serif.variable} ${jetbrains.variable}`}
+    >
       <head>
         <Script
           id="theme-bootstrap"
@@ -108,7 +113,7 @@ export default async function RootLayout({
         />
       </head>
       <body
-        className={`${host.variable} ${serif.variable} ${jetbrains.variable} bg-background-light dark:bg-background-dark text-gray-900 dark:text-white font-(family-name:--font-display) transition-colors duration-300`}
+        className={`bg-background-light dark:bg-background-dark text-gray-900 dark:text-white font-(family-name:--font-display) transition-colors duration-300`}
       >
         <Analytics />
         <NextIntlClientProvider messages={messages} locale={locale}>

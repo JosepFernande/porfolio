@@ -1,7 +1,6 @@
 "use client";
 
 import { DarkModeOutlined, LightModeOutlined } from "@mui/icons-material";
-import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 
 type Theme = "light" | "dark";
@@ -9,43 +8,23 @@ type Theme = "light" | "dark";
 // Icon swap: both icons share one grid cell and cross-fade with scale + blur.
 const ICON_SWAP =
   "col-start-1 row-start-1 transition-[opacity,transform,filter] duration-(--duration-fast) ease-(--ease-in-out) motion-reduce:transition-none";
-const ICON_ON = "opacity-100 scale-100 blur-none";
-const ICON_OFF = "opacity-0 scale-50 blur-[2px]";
+// Visibility follows the `dark` class the theme-bootstrap script sets on <html>
+// before paint, so server and client render identical markup (no hydration mismatch).
+const LIGHT_ICON = "opacity-0 scale-50 blur-[2px] dark:opacity-100 dark:scale-100 dark:blur-none";
+const DARK_ICON = "opacity-100 scale-100 blur-none dark:opacity-0 dark:scale-50 dark:blur-[2px]";
 
 interface ThemeToggleProps {
   readonly variant?: "icon" | "switch";
 }
 
-function resolveInitialTheme(): Theme {
-  if (globalThis.window === undefined) return "dark";
-
-  const stored = globalThis.window.localStorage.getItem("theme");
-  if (stored === "light" || stored === "dark") return stored;
-
-  return globalThis.window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
-}
-
-function applyTheme(theme: Theme) {
+function toggleTheme() {
+  const theme: Theme = document.documentElement.classList.contains("dark") ? "light" : "dark";
   document.documentElement.classList.toggle("dark", theme === "dark");
-}
-
-function setStoredTheme(theme: Theme) {
   globalThis.window.localStorage.setItem("theme", theme);
 }
 
 export default function ThemeToggle({ variant = "icon" }: ThemeToggleProps) {
   const t = useTranslations("ThemeToggle");
-  const [theme, setTheme] = useState<Theme>(() => resolveInitialTheme());
-
-  useEffect(() => {
-    applyTheme(theme);
-    setStoredTheme(theme);
-  }, [theme]);
-
-  const isDark = theme === "dark";
-  const toggleTheme = () => setTheme(isDark ? "light" : "dark");
 
   if (variant === "switch") {
     return (
@@ -58,9 +37,7 @@ export default function ThemeToggle({ variant = "icon" }: ThemeToggleProps) {
           type="button"
         >
           <span
-            className={`h-4.5 w-4.5 rounded-full bg-white shadow-sm transition-transform duration-(--duration-medium) ease-(--ease-bounce) motion-reduce:transition-none ${
-              isDark ? "translate-x-5" : "translate-x-0"
-            }`}
+            className="h-4.5 w-4.5 rounded-full bg-white shadow-sm translate-x-0 dark:translate-x-5 transition-transform duration-(--duration-medium) ease-(--ease-bounce) motion-reduce:transition-none"
           />
         </button>
         <DarkModeOutlined className="text-slate-600 dark:text-slate-300" />
@@ -78,11 +55,11 @@ export default function ThemeToggle({ variant = "icon" }: ThemeToggleProps) {
       <span className="grid size-6 place-items-center">
         <LightModeOutlined
           aria-hidden="true"
-          className={`${ICON_SWAP} ${isDark ? ICON_ON : ICON_OFF}`}
+          className={`${ICON_SWAP} ${LIGHT_ICON}`}
         />
         <DarkModeOutlined
           aria-hidden="true"
-          className={`${ICON_SWAP} ${isDark ? ICON_OFF : ICON_ON}`}
+          className={`${ICON_SWAP} ${DARK_ICON}`}
         />
       </span>
     </button>

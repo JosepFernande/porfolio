@@ -16,14 +16,14 @@ export default async function WorkFlow() {
     const teamTools = raw<{ iconKey: string; label: string }[]>(t, "team.tools");
 
     const stepClass =
-        "group flex flex-col gap-4 border-t-2 border-gray-900 dark:border-white pt-5";
+        "group flex flex-col gap-3 md:gap-4 border-t-2 border-gray-900 dark:border-white pt-5";
     const titleClass =
         "font-(family-name:--font-heading) text-3xl md:text-4xl leading-tight text-gray-900 dark:text-white";
     const bodyClass =
         "text-slate-600 dark:text-slate-300 text-base leading-relaxed";
 
     return (
-        <section aria-labelledby="workflow-title" className="w-full flex flex-col gap-14">
+        <section aria-labelledby="workflow-title" className="w-full flex flex-col gap-8 md:gap-10">
             <SectionHeader
                 index="05"
                 tag={t("tag")}
@@ -33,7 +33,7 @@ export default async function WorkFlow() {
                 titleId="workflow-title"
             />
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-14">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10 md:gap-y-14">
                 <Reveal as="article" index={0} className={stepClass}>
                     <div className="flex items-center justify-between text-primary">
                         <span className="ed-label">01</span>
@@ -45,7 +45,7 @@ export default async function WorkFlow() {
                     </div>
                     <p className="ed-label text-primary">{t("agile.subtitle")}</p>
                     <p className={bodyClass}>{t("agile.body")}</p>
-                    <div className="relative w-full h-40 overflow-hidden">
+                    <div className="relative w-full h-40 overflow-hidden hidden md:block">
                         <CaseVisual variant="cycle" label={t("agile.imageAlt")} className="absolute inset-0" />
                     </div>
                 </Reveal>

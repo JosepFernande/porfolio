@@ -11,8 +11,8 @@
       "contacto": "Contact"
     },
     "groups": {
-      "profile": "Profile",
-      "method": "Method"
+      "career": "Track record",
+      "profile": "Profile"
     },
     "ariaLabel": "Main navigation",
     "skipToContent": "Skip to content",
@@ -53,9 +53,9 @@
     "greeting": "Hi, I'm <br></br>",
     "role": "Full Stack Developer",
     "focusLabel": "Focus",
-    "focusValue": "Continuous Improvement",
-    "bio1": "I'm a developer passionate about creating end-to-end solutions, combining a <strong>polished Frontend</strong> with a <strong>robust Backend</strong>.",
-    "bio2": "My philosophy focuses on <primary>continuous improvement</primary> and applying <strong>agile methodologies</strong> like Scrum to quickly adapt to changes and deliver real value. I constantly seek to optimize processes and learn new technologies that elevate the quality of every project.",
+    "focusValue": "Clean architecture · Design systems · AI with judgment",
+    "bio1": "I build full stack products with <strong>Angular and NestJS</strong> on a <strong>clean architecture</strong>: multi-tenant designs, monorepos and decisions that are documented and dated.",
+    "bio2": "I keep interfaces consistent with <primary>token-based design systems</primary> and practice <strong>AI-assisted development with judgment</strong>: AI executes, I direct and verify every change.",
     "pills": ["Clean Architecture", "UX-First", "Scalability"],
     "downloadCv": "Download CV",
     "photoAlt": "Portrait of Josep Fernández",
@@ -196,6 +196,7 @@
     },
     "ndaBadge": "NDA",
     "ownBadge": "Own product",
+    "viewAll": "See all projects ({count})",
     "items": {
       "cs-adquira": {
         "title": "Adquira: multi-tenant B2B ordering platform",
@@ -246,6 +247,16 @@
         "impact": "Greater frontend technical consistency and functional evolution with lower operational risk."
       }
     }
+  },
+  "ProjectsPage": {
+    "metaTitle": "Projects",
+    "metaDescription": "Every case study: own product and client work, with the technical decisions, architecture and results behind each one.",
+    "tag": "Projects",
+    "title": "Project",
+    "accent": "index",
+    "description": "Real client work, with confidentiality preserved, and an own product in development. Each one covers context, challenge, approach and impact.",
+    "stats": "{total} projects · {own} own · {client} for clients",
+    "detailsToggle": "See challenge and approach"
   },
   "DataCaseStudies": {
     "stack": {
@@ -322,6 +333,8 @@
     "description": "Validation of technical knowledge, modern frameworks, and agile methodologies.",
     "viewCredential": "View Credential",
     "downloadFullCv": "Download Full CV",
+    "showAll": "Show all ({count})",
+    "showLess": "Show less",
     "filters": {
       "all": "All",
       "agile": "Agile",

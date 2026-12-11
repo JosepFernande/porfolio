@@ -48,10 +48,10 @@ export default async function ProfessionalExperience() {
   return (
     <section
       aria-labelledby="experiencia-title"
-      className="w-full flex flex-col gap-14"
+      className="w-full flex flex-col gap-8 md:gap-10"
     >
       <SectionHeader
-        index="03"
+        index="02"
         tag={t("tag")}
         title={t("title")}
         accent={t("accent")}
@@ -73,7 +73,7 @@ export default async function ProfessionalExperience() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-14">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-10 md:gap-y-14">
         {PROFESSIONAL_EXPERIENCES.map((exp, i) => {
           const item = items[exp.id];
           return (
@@ -83,7 +83,7 @@ export default async function ProfessionalExperience() {
               key={exp.id}
               className="flex flex-col justify-between gap-8 border-t-2 border-gray-900 dark:border-white pt-6"
             >
-              <div className="flex flex-col gap-5">
+              <div className="flex flex-col gap-3 md:gap-5">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                   <p className="ed-label text-primary">{item?.company ?? ""}</p>
                   <p className="ed-label text-slate-500 dark:text-slate-300">{item?.period ?? ""}</p>

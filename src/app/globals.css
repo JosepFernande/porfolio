@@ -63,7 +63,7 @@
 
   /* Typography */
   --font-display: var(--font-host), system-ui, sans-serif;
-  --font-heading: var(--font-serif), Georgia, serif;
+  --font-heading: var(--font-instrument), Georgia, serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
   /* Square, editorial geometry: every rounded-* utility collapses to a hairline radius */

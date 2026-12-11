@@ -16,7 +16,7 @@ interface CaseVisualProps {
 /**
  * Abstract, self-contained diagrams used instead of remote stock images.
  * They follow the theme tokens: the wrapper opts into the dark scope so the
- * strokes use the light sage accent on the deep olive background.
+ * strokes use the Ember Night accent on the dark ink panel.
  */
 export default function CaseVisual({
   variant,
