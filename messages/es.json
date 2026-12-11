@@ -196,6 +196,7 @@
     },
     "ndaBadge": "NDA",
     "ownBadge": "Producto propio",
+    "viewAll": "Ver todos los proyectos ({count})",
     "items": {
       "cs-adquira": {
         "title": "Adquira: plataforma B2B multi-tenant de pedidos",
@@ -246,6 +247,14 @@
         "impact": "Mayor consistencia técnica del frontend y evolución funcional con menor riesgo operativo."
       }
     }
+  },
+  "ProjectsPage": {
+    "metaTitle": "Proyectos",
+    "metaDescription": "Todos los casos de estudio: producto propio y trabajo para clientes, con las decisiones técnicas, la arquitectura y los resultados de cada uno.",
+    "tag": "Proyectos",
+    "title": "Todos los",
+    "accent": "proyectos",
+    "description": "Casos reales de trabajo para clientes, con la confidencialidad preservada, y producto propio en desarrollo. Cada uno resume contexto, desafío, enfoque e impacto."
   },
   "DataCaseStudies": {
     "stack": {

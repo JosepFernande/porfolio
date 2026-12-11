@@ -196,6 +196,7 @@
     },
     "ndaBadge": "NDA",
     "ownBadge": "Own product",
+    "viewAll": "See all projects ({count})",
     "items": {
       "cs-adquira": {
         "title": "Adquira: multi-tenant B2B ordering platform",
@@ -246,6 +247,14 @@
         "impact": "Greater frontend technical consistency and functional evolution with lower operational risk."
       }
     }
+  },
+  "ProjectsPage": {
+    "metaTitle": "Projects",
+    "metaDescription": "Every case study: own product and client work, with the technical decisions, architecture and results behind each one.",
+    "tag": "Projects",
+    "title": "All",
+    "accent": "projects",
+    "description": "Real client work, with confidentiality preserved, and an own product in development. Each one covers context, challenge, approach and impact."
   },
   "DataCaseStudies": {
     "stack": {
