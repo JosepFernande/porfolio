@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T14:57:17.630437+00:00",
+  "title": "Design System: Josep Fernández Ortega — Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "ember": {
+        "role": "primary",
+        "displayName": "Ember",
+        "tonalRamp": [
+          "#3a1504",
+          "#5c2106",
+          "#8f3209",
+          "#b3400c",
+          "#d9581c",
+          "#ff8a57",
+          "#ffc2a3",
+          "#fde9de"
+        ]
+      },
+      "ember-deep": {
+        "role": "primary",
+        "displayName": "Ember Deep",
+        "tonalRamp": [
+          "#3a1504",
+          "#5c2106",
+          "#8f3209",
+          "#b3400c",
+          "#d9581c",
+          "#ff8a57",
+          "#ffc2a3",
+          "#fde9de"
+        ]
+      },
+      "ember-night": {
+        "role": "primary",
+        "displayName": "Ember Night",
+        "tonalRamp": [
+          "#3a1504",
+          "#5c2106",
+          "#8f3209",
+          "#b3400c",
+          "#d9581c",
+          "#ff8a57",
+          "#ffc2a3",
+          "#fde9de"
+        ]
+      },
+      "ember-night-hover": {
+        "role": "primary",
+        "displayName": "Ember Night Hover",
+        "tonalRamp": [
+          "#3a1504",
+          "#5c2106",
+          "#8f3209",
+          "#b3400c",
+          "#d9581c",
+          "#ff8a57",
+          "#ffc2a3",
+          "#fde9de"
+        ]
+      },
+      "on-ember": {
+        "role": "neutral",
+        "displayName": "On Ember",
+        "tonalRamp": [
+          "#13110f",
+          "#26221e",
+          "#37322c",
+          "#5b534a",
+          "#958b7c",
+          "#bdb3a2",
+          "#ece6da",
+          "#f8f5ef"
+        ]
+      },
+      "on-ember-night": {
+        "role": "neutral",
+        "displayName": "On Ember Night",
+        "tonalRamp": [
+          "#13110f",
+          "#26221e",
+          "#37322c",
+          "#5b534a",
+          "#958b7c",
+          "#bdb3a2",
+          "#ece6da",
+          "#f8f5ef"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "tonalRamp": [
+          "#13110f",
+          "#26221e",
+          "#37322c",
+          "#5b534a",
+          "#958b7c",
+          "#bdb3a2",
+          "#ece6da",
+          "#f8f5ef"
+        ]
+      },
+      "paper-sheet": {
+        "role": "neutral",
+        "displayName": "Paper Sheet",
+        "tonalRamp": [
+          "#13110f",
+          "#26221e",
+          "#37322c",
+          "#5b534a",
+          "#958b7c",
+          "#bdb3a2",
+          "#ece6da",
+          "#f8f5ef"
+        ]
+      },
+      "paper-white": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "tonalRamp": [
+          "#13110f",
+          "#26221e",
+          "#37322c",
+          "#5b534a",
+          "#958b7c",
+          "#bdb3a2",
+          "#ece6da",
+          "#f8f5ef"
+        ]
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "Night",
+        "tonalRamp": [
+          "#13110f",
+          "#26221e",
+          "#37322c",
+          "#5b534a",
+          "#958b7c",
+          "#bdb3a2",
+          "#ece6da",
+          "#f8f5ef"
+        ]
+      },
+      "night-sheet": {
+        "role": "neutral",
+        "displayName": "Night Sheet",
+        "tonalRamp": [
+          "#13110f",
+          "#26221e",
+          "#37322c",
+          "#5b534a",
+          "#958b7c",
+          "#bdb3a2",
+          "#ece6da",
+          "#f8f5ef"
+        ]
+      },
+      "ink-panel": {
+        "role": "neutral",
+        "displayName": "Ink Panel",
+        "tonalRamp": [
+          "#13110f",
+          "#26221e",
+          "#37322c",
+          "#5b534a",
+          "#958b7c",
+          "#bdb3a2",
+          "#ece6da",
+          "#f8f5ef"
+        ]
+      },
+      "ink-panel-text": {
+        "role": "neutral",
+        "displayName": "Ink Panel Text",
+        "tonalRamp": [
+          "#13110f",
+          "#26221e",
+          "#37322c",
+          "#5b534a",
+          "#958b7c",
+          "#bdb3a2",
+          "#ece6da",
+          "#f8f5ef"
+        ]
+      },
+      "rule-light": {
+        "role": "neutral",
+        "displayName": "Rule (light)",
+        "tonalRamp": [
+          "#13110f",
+          "#26221e",
+          "#37322c",
+          "#5b534a",
+          "#958b7c",
+          "#bdb3a2",
+          "#ece6da",
+          "#f8f5ef"
+        ]
+      },
+      "rule-dark": {
+        "role": "neutral",
+        "displayName": "Rule (dark)",
+        "tonalRamp": [
+          "#13110f",
+          "#26221e",
+          "#37322c",
+          "#5b534a",
+          "#958b7c",
+          "#bdb3a2",
+          "#ece6da",
+          "#f8f5ef"
+        ]
+      },
+      "text-muted": {
+        "role": "neutral",
+        "displayName": "Muted Text",
+        "tonalRamp": [
+          "#13110f",
+          "#26221e",
+          "#37322c",
+          "#5b534a",
+          "#958b7c",
+          "#bdb3a2",
+          "#ece6da",
+          "#f8f5ef"
+        ]
+      },
+      "text-muted-night": {
+        "role": "neutral",
+        "displayName": "Muted Text (night)",
+        "tonalRamp": [
+          "#13110f",
+          "#26221e",
+          "#37322c",
+          "#5b534a",
+          "#958b7c",
+          "#bdb3a2",
+          "#ece6da",
+          "#f8f5ef"
+        ]
+      },
+      "text-secondary-night": {
+        "role": "neutral",
+        "displayName": "Secondary Text (night)",
+        "tonalRamp": [
+          "#13110f",
+          "#26221e",
+          "#37322c",
+          "#5b534a",
+          "#958b7c",
+          "#bdb3a2",
+          "#ece6da",
+          "#f8f5ef"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero name only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section h2 headlines, optional italic Ember accent word."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Case-study titles and serif numerals."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose: bios, standfirsts, case-study text."
+      },
+      "body-sm": {
+        "displayName": "Body Sm",
+        "purpose": "Dense grids and secondary prose."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Mono uppercase indexes, tags and metadata (.ed-label)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-sm",
+        "value": "0 1px 0 rgba(27, 23, 19, 0.06)",
+        "purpose": "Printed underline; the only visible shadow."
+      },
+      {
+        "name": "shadow-md",
+        "value": "0 1px 0 rgba(27, 23, 19, 0.08)",
+        "purpose": "Same hairline, firmer (md through 2xl)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "duration-stagger",
+        "value": "40ms",
+        "purpose": "Stagger step for reveals."
+      },
+      {
+        "name": "duration-quick",
+        "value": "150ms",
+        "purpose": "Micro feedback."
+      },
+      {
+        "name": "duration-fast",
+        "value": "250ms",
+        "purpose": "Button hover and color shifts."
+      },
+      {
+        "name": "duration-medium",
+        "value": "350ms",
+        "purpose": "Panels and dropdowns."
+      },
+      {
+        "name": "duration-very-slow",
+        "value": "500ms",
+        "purpose": "Scroll reveals, entrance rise, check draw."
+      },
+      {
+        "name": "ease-smooth-out",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Default easing for entrances and lifts."
+      },
+      {
+        "name": "ease-bounce",
+        "value": "cubic-bezier(0.34, 1.36, 0.64, 1)",
+        "purpose": "Playful confirmations."
+      },
+      {
+        "name": "distance-medium",
+        "value": "12px",
+        "purpose": "Reveal travel distance."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Flat Ember block for the main action (Download CV, Send).",
+      "html": "<button class=\"ds-btn\">Download CV</button>",
+      "css": ":host{--primary:#b3400c;--primary-hover:#8f3209;--on-primary:#fff;font-family:'Host Grotesk',system-ui,sans-serif;color:#1b1713}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.75rem 1.5rem;border-radius:2px;border:1px solid var(--primary);background:var(--primary);color:var(--on-primary);font:600 .9375rem 'Host Grotesk',system-ui,sans-serif;cursor:pointer;transition:background-color 250ms,border-color 250ms,transform 250ms cubic-bezier(.22,1,.36,1)}.ds-btn:hover{background:var(--primary-hover);border-color:var(--primary-hover);transform:translateY(-2px)}.ds-btn:active{transform:none}.ds-btn:focus-visible{outline:2px solid var(--primary);outline-offset:2px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Ink outline for the secondary action; inverts on hover.",
+      "html": "<button class=\"ds-btn-ghost\">View Projects</button>",
+      "css": ":host{--primary:#b3400c;--primary-hover:#8f3209;--on-primary:#fff;font-family:'Host Grotesk',system-ui,sans-serif;color:#1b1713}.ds-btn-ghost{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;padding:.75rem 1.5rem;border-radius:2px;border:1px solid currentColor;background:transparent;color:#1b1713;font:600 .9375rem 'Host Grotesk',system-ui,sans-serif;cursor:pointer;transition:background-color 250ms,color 250ms,transform 250ms cubic-bezier(.22,1,.36,1)}.ds-btn-ghost:hover{background:#1b1713;color:#f3efe7;transform:translateY(-2px)}.ds-btn-ghost:active{transform:none}.ds-btn-ghost:focus-visible{outline:2px solid var(--primary);outline-offset:2px}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Hairline mono tag for technologies.",
+      "html": "<span class=\"ds-chip\">NestJS</span>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;padding:.25rem .625rem;border:1px solid #d8d0c2;border-radius:2px;font:400 .75rem/1.25rem 'JetBrains Mono',ui-monospace,monospace;color:#4a433b}"
+    },
+    {
+      "name": "Accent Chip",
+      "kind": "chip",
+      "refersTo": "chip-accent",
+      "description": "Ember status badge (NDA, Own product).",
+      "html": "<span class=\"ds-chip-accent\">NDA</span>",
+      "css": ".ds-chip-accent{display:inline-flex;align-items:center;padding:.25rem .625rem;border:1px solid #b3400c;border-radius:2px;font:400 .75rem/1.25rem 'JetBrains Mono',ui-monospace,monospace;color:#b3400c}"
+    },
+    {
+      "name": "Section Header",
+      "kind": "custom",
+      "refersTo": "headline",
+      "description": "Signature opener: mono index label, serif headline with italic Ember accent, standfirst.",
+      "html": "<header class=\"ds-sh\"><p class=\"ds-sh-label\"><span>01</span><span class=\"ds-sh-rule\"></span><span>Expertise</span></p><h2 class=\"ds-sh-title\">Technical <em>Skills</em></h2><p class=\"ds-sh-desc\">A modern technology stack focused on performance and scalability.</p></header>",
+      "css": ".ds-sh{display:flex;flex-direction:column;gap:1.25rem;background:#f3efe7;padding:2rem}.ds-sh-label{display:flex;align-items:center;gap:.75rem;margin:0;font:400 .75rem/1rem 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#b3400c}.ds-sh-rule{display:inline-block;height:1px;width:2.5rem;background:#b3400c}.ds-sh-title{margin:0;font:400 3.75rem/.98 'Instrument Serif',Georgia,serif;letter-spacing:-.02em;color:#1b1713}.ds-sh-title em{font-style:italic;color:#b3400c}.ds-sh-desc{margin:0;max-width:36rem;font:400 1.125rem/1.625 'Host Grotesk',system-ui,sans-serif;color:#4a433b}"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "card-form",
+      "description": "Form field whose label turns Ember on focus.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Your Email</span><input class=\"ds-input\" type=\"email\" placeholder=\"example@domain.com\"></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:.5rem;font-family:'Host Grotesk',system-ui,sans-serif}.ds-field-label{font-size:.875rem;font-weight:600;color:#37322c;transition:color 250ms}.ds-field:focus-within .ds-field-label{color:#b3400c}.ds-input{padding:.75rem 1rem;border:1px solid #d8d0c2;border-radius:2px;background:#fffdf8;color:#1b1713;font:inherit}.ds-input:hover{border-color:#958b7c}.ds-input:focus-visible{outline:2px solid #b3400c;outline-offset:1px;border-color:#b3400c}"
+    },
+    {
+      "name": "Navbar",
+      "kind": "nav",
+      "refersTo": "navbar",
+      "description": "Sticky broadsheet masthead with serif wordmark and mono role.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-mark\" href=\"#\">JF<span>.</span></a><span class=\"ds-nav-role\">Full Stack Developer</span><a class=\"ds-nav-link\" aria-current=\"page\" href=\"#\">Home</a><a class=\"ds-nav-link\" href=\"#\">Projects</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:1.75rem;height:4rem;padding:0 2.5rem;background:rgba(243,239,231,.9);border-bottom:1px solid #d8d0c2;font-family:'Host Grotesk',system-ui,sans-serif}.ds-nav-mark{font:400 1.875rem/1 'Instrument Serif',Georgia,serif;color:#1b1713;text-decoration:none}.ds-nav-mark span{color:#b3400c}.ds-nav-role{font:400 .75rem/1rem 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#4a433b;margin-right:auto}.ds-nav-link{font-size:.875rem;font-weight:500;color:#37322c;text-decoration:none}.ds-nav-link:hover,.ds-nav-link[aria-current]{color:#b3400c}.ds-nav-link:focus-visible{outline:2px solid #b3400c;outline-offset:2px}"
+    },
+    {
+      "name": "Diagram Panel",
+      "kind": "card",
+      "refersTo": "diagram-panel",
+      "description": "Abstract architecture diagram on the ink plate, stroked in Ember Night.",
+      "html": "<div class=\"ds-panel\"><svg role=\"img\" aria-label=\"Three tenants connected to a central API\" viewBox=\"0 0 400 300\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><rect x=\"40\" y=\"40\" width=\"80\" height=\"50\"/><rect x=\"160\" y=\"40\" width=\"80\" height=\"50\"/><rect x=\"280\" y=\"40\" width=\"80\" height=\"50\"/><rect x=\"140\" y=\"200\" width=\"120\" height=\"60\"/><path d=\"M80 90 L200 200 M200 90 L200 200 M320 90 L200 200\"/></svg></div>",
+      "css": ".ds-panel{background:#1b1713;color:#ff8a57;aspect-ratio:4/3;max-width:28rem}.ds-panel svg{width:100%;height:100%;display:block}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Engineer's Broadsheet",
+    "overview": "The portfolio is set like a serious newspaper written by an engineer. Large editorial serif headlines carry the voice; small uppercase mono labels carry the index, the metadata and the technical facts. Content is organized the way a broadsheet organizes stories: numbered sections, hairline rules between columns, a 12-column grid that lets a headline sit on the left while its standfirst sits on the right. Nothing floats; everything is set.\n\nThe page is warm paper and ink with exactly one accent, Ember. Ember is used the way an editor uses red ink: to mark the index number, the accent word in a headline, the primary action and the case-study numerals. Diagrams are printed on a dark ink panel, like figures plates in a technical supplement, and are always abstract: they explain architecture, never show screenshots.\n\nThis system explicitly rejects the generic SaaS look: no gradients, no glassmorphism cards, no large rounded corners, no soft diffuse shadows, no floating pastel blobs. Depth comes from rules and tone, not from elevation.",
+    "keyCharacteristics": [
+      "Editorial serif display (Instrument Serif, weight 400, tight tracking) against a neutral grotesk body.",
+      "Mono uppercase labels for indexes, tags and metadata.",
+      "One accent only, Ember, switching value between light and dark themes.",
+      "Square geometry: radii collapse to a hairline (0–4px).",
+      "Flat surfaces separated by 1px rules; no ambient shadows.",
+      "Numbered sections and case studies on a 12-column grid."
+    ],
+    "rules": [
+      {
+        "name": "The Red Ink Rule",
+        "body": "Ember is the only accent. If a second hue appears anywhere outside the developer-icon logos, it is a bug.",
+        "section": "colors"
+      },
+      {
+        "name": "The Token, Not Hex Rule",
+        "body": "Accent surfaces use `bg-primary` with `text-on-primary`; never hardcode Ember or white, because both flip with `.dark`.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "The serif speaks, the mono annotates. Body grotesk carries prose and never takes on display or label duty.",
+        "section": "typography"
+      },
+      {
+        "name": "The Offset Frame Rule",
+        "body": "When something needs to feel lifted (the hero portrait), use a 1px Ember outline offset 16px behind it, never a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do open every section with the Section Header: mono Ember index label, serif headline, optional italic Ember accent word.",
+      "Do separate content with 1px Rule hairlines (#d8d0c2 light, #37322c dark) instead of cards with shadows.",
+      "Do use `bg-primary` + `text-on-primary` for accent fills so both themes stay correct.",
+      "Do keep radii at 0–4px; buttons and chips at 2px.",
+      "Do use JetBrains Mono uppercase labels (0.75rem, 0.08em) for metadata, indexes and tags.",
+      "Do animate with the motion tokens (`--duration-fast` 250ms, `--duration-very-slow` 500ms, `--ease-smooth-out`) and keep the `prefers-reduced-motion` override intact."
+    ],
+    "donts": [
+      "Don't use gradients, glassmorphism, large rounded corners or soft diffuse shadows: no generic SaaS look.",
+      "Don't introduce a second accent color; Ember is the only one.",
+      "Don't set body copy in the serif or headlines in the grotesk.",
+      "Don't use bold serif weights; Instrument Serif stays at 400.",
+      "Don't put white text on Ember Night; dark theme uses Night (#13110f) as `on-primary`.",
+      "Don't replace abstract diagrams with screenshots or stock imagery."
+    ]
+  }
+}
