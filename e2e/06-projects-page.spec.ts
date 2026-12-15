@@ -13,12 +13,25 @@ test("home shows only the featured case studies", async ({ page }) => {
   await expect(page.locator("#case-studies article")).toHaveCount(FEATURED_COUNT);
 });
 
-test("home links to the full projects page", async ({ page }) => {
-  await page.goto("/");
-  const link = page.locator('#case-studies a[href="/proyectos"]');
+test.describe("with a Spanish browser", () => {
+  // Spanish is the default locale, served on the unprefixed URLs.
+  test.use({ locale: "es-ES" });
+
+  test("home links to the full projects page", async ({ page }) => {
+    await page.goto("/");
+    const link = page.locator('#case-studies a[href="/proyectos"]');
+    await expect(link).toHaveCount(1);
+    await link.click();
+    await expect(page).toHaveURL(/\/proyectos$/);
+  });
+});
+
+test("English home links to the English projects page", async ({ page }) => {
+  await page.goto("/en");
+  const link = page.locator('#case-studies a[href="/en/projects"]');
   await expect(link).toHaveCount(1);
   await link.click();
-  await expect(page).toHaveURL(/\/proyectos$/);
+  await expect(page).toHaveURL(/\/en\/projects$/);
 });
 
 test("projects page lists every case study under its own heading", async ({ page }) => {

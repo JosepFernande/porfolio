@@ -1,6 +1,7 @@
 "use client";
 import { ArrowUpward } from "@mui/icons-material";
 import { GitHubDark, GitHubLight, Gmail, LinkedIn } from "developer-icons";
+import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import ThemeToggle from "./ThemeToggle";
 
@@ -86,18 +87,18 @@ export default function Footer() {
             {t("copyright")}
           </p>
           <div className="flex gap-6" role="group" aria-label={t("legalAriaLabel")}>
-            <a
+            <Link
               className="text-xs text-gray-500 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors"
               href="/politica-de-privacidad"
             >
               {t("privacyLink")}
-            </a>
-            <a
+            </Link>
+            <Link
               className="text-xs text-gray-500 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors"
               href="/terminos-de-servicio"
             >
               {t("termsLink")}
-            </a>
+            </Link>
           </div>
         </div>
       </div>

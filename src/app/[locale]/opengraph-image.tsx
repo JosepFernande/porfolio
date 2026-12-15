@@ -1,8 +1,8 @@
 import { ImageResponse } from "next/og";
+import { OG_IMAGE } from "@/i18n/metadata";
 
-export const alt =
-  "Josep Fernández Ortega — Full Stack Developer (Angular, NestJS)";
-export const size = { width: 1200, height: 630 };
+export const alt = OG_IMAGE.alt;
+export const size = { width: OG_IMAGE.width, height: OG_IMAGE.height };
 export const contentType = "image/png";
 
 export default function OpenGraphImage() {

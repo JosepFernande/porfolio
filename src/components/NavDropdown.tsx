@@ -62,10 +62,10 @@ export default function NavDropdown({
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
-        className={`relative flex items-center gap-0.5 py-1 text-sm font-medium transition-colors after:absolute after:left-0 after:-bottom-0.5 after:h-px after:bg-primary after:transition-[width] ${
+        className={`relative flex items-center gap-0.5 py-1 text-sm font-medium transition-colors after:absolute after:left-0 after:-bottom-0.5 after:h-px after:bg-primary after:w-full after:origin-left after:transition-transform after:duration-(--duration-fast) after:ease-(--ease-smooth-out) ${
           isActive
-            ? "text-primary after:w-full"
-            : "text-slate-600 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white after:w-0 hover:after:w-full"
+            ? "text-primary after:scale-x-100"
+            : "text-slate-600 dark:text-slate-300 hover:text-gray-900 dark:hover:text-white after:scale-x-0 hover:after:scale-x-100"
         } ${NAV_FOCUS_RING}`}
       >
         {label}

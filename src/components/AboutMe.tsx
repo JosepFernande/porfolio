@@ -69,19 +69,20 @@ export default async function AboutMe() {
         </div>
       </div>
 
-      <div style={{ "--i": 2 } as CSSProperties} className="t-rise lg:col-span-5 order-1 lg:order-2 relative max-w-60 sm:max-w-md w-full mx-auto lg:max-w-none">
+      <div style={{ "--i": 2 } as CSSProperties} className="t-rise group lg:col-span-5 order-1 lg:order-2 relative max-w-60 sm:max-w-md w-full mx-auto lg:max-w-none">
+        {/* Offset frame: on hover it closes in on the photo (16px → 10px). */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 translate-x-4 translate-y-4 border border-primary"
+          className="absolute inset-0 translate-x-4 translate-y-4 border border-primary transition-transform duration-(--duration-medium) ease-(--ease-smooth-out) group-hover:translate-x-2.5 group-hover:translate-y-2.5"
         />
-        <div className="relative aspect-4/5 overflow-hidden bg-slate-100 dark:bg-slate-800 group">
+        <div className="relative aspect-4/5 overflow-hidden bg-slate-100 dark:bg-slate-800">
           <Image
             src="/me.webp"
             alt={t("photoAlt")}
             fill
             priority
             sizes="(max-width: 1024px) 448px, 480px"
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            className="object-cover transition-transform duration-(--duration-very-slow) ease-(--ease-smooth-out) group-hover:scale-[1.03]"
           />
         </div>
       </div>

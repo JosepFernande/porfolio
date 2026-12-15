@@ -1,19 +1,21 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
 import { LanguageOutlined } from "@mui/icons-material";
-import { localeCookieName, type Locale } from "@/i18n/config";
+import { usePathname, useRouter } from "@/i18n/navigation";
+import type { Locale } from "@/i18n/config";
 
 export default function LanguageToggle() {
   const router = useRouter();
+  const pathname = usePathname();
   const t = useTranslations("LanguageToggle");
   const current = useLocale() as Locale;
   const next: Locale = current === "es" ? "en" : "es";
 
+  // Each language has its own URL: go to the same page in the other language
+  // (/proyectos ↔ /en/projects). The middleware remembers the choice in a cookie.
   function toggle() {
-    document.cookie = `${localeCookieName}=${next};path=/;max-age=31536000;SameSite=Lax`;
-    router.refresh();
+    router.replace(pathname, { locale: next });
   }
 
   return (
