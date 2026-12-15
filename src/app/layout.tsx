@@ -5,7 +5,6 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getLocale, getTranslations, setRequestLocale } from "next-intl/server";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next"
 
 const host = Host_Grotesk({
@@ -78,9 +77,11 @@ export default async function RootLayout({
       className={`${host.variable} ${serif.variable} ${jetbrains.variable}`}
     >
       <head>
-        <Script
+        {/* Plain inline script, not next/script: beforeInteractive is queued
+            until the JS runtime loads, so the page would paint light first.
+            A parser-blocking script in <head> sets the class before <body>. */}
+        <script
           id="theme-bootstrap"
-          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
             __html: `
             (() => {
