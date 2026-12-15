@@ -4,37 +4,40 @@ import Certification from "@/components/Certification";
 import ContactMe from "@/components/ContactMe";
 import ProfessionalCaseStudies from "@/components/ProfessionalCaseStudies";
 import ProfessionalExperience from "@/components/ProfessionalExperience";
+import Reveal from "@/components/Reveal";
 import TechnicalSkill from "@/components/TechnicalSkill";
 import WorkFlow from "@/components/WorkFlow";
 
-const SECTION = "py-12 md:py-16 border-t border-slate-200 dark:border-slate-700";
+// The top hairline is a .t-rule: it draws left to right as each section arrives.
+const SECTION =
+  "t-rule py-12 md:py-16 [--rule-c:var(--color-slate-200)] dark:[--rule-c:var(--color-slate-700)]";
 
 export default function HomePage() {
   return (
     <main id="inicio" className="relative w-full min-h-screen">
       <div className="max-w-300 w-full mx-auto px-6 md:px-10">
         <AboutMe />
-        <div id="case-studies" className={SECTION}>
+        <Reveal id="case-studies" fade={false} className={SECTION}>
           <ProfessionalCaseStudies />
-        </div>
-        <div id="experiencia" className={SECTION}>
+        </Reveal>
+        <Reveal id="experiencia" fade={false} className={SECTION}>
           <ProfessionalExperience />
-        </div>
-        <div id="ia" className={SECTION}>
+        </Reveal>
+        <Reveal id="ia" fade={false} className={SECTION}>
           <AppliedAI />
-        </div>
-        <div id="habilidades" className={SECTION}>
+        </Reveal>
+        <Reveal id="habilidades" fade={false} className={SECTION}>
           <TechnicalSkill />
-        </div>
-        <div id="workflow" className={SECTION}>
+        </Reveal>
+        <Reveal id="workflow" fade={false} className={SECTION}>
           <WorkFlow />
-        </div>
-        <div id="certificaciones" className={SECTION}>
+        </Reveal>
+        <Reveal id="certificaciones" fade={false} className={SECTION}>
           <Certification />
-        </div>
-        <div id="contacto" className={SECTION}>
+        </Reveal>
+        <Reveal id="contacto" fade={false} className={SECTION}>
           <ContactMe />
-        </div>
+        </Reveal>
       </div>
     </main>
   );

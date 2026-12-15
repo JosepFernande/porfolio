@@ -33,7 +33,7 @@ export default async function CaseStudyList({ studies }: CaseStudyListProps) {
           <Reveal
             as="article"
             key={item.id}
-            className="group grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 py-8 md:py-10 border-t border-slate-200 dark:border-slate-700 first:border-t-2 first:border-gray-900 dark:first:border-white"
+            className="t-rule [--rule-c:var(--color-slate-200)] dark:[--rule-c:var(--color-slate-700)] first:[--rule-w:2px] first:[--rule-c:var(--color-gray-900)] dark:first:[--rule-c:var(--color-white)] group grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 py-8 md:py-10"
           >
             <div className="lg:col-span-5 flex flex-col gap-6">
               <div className="flex items-start justify-between gap-4">

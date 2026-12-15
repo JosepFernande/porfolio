@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
 export type CaseVisualVariant =
   | "admin"
   | "medical"
@@ -13,6 +17,57 @@ interface CaseVisualProps {
   readonly className?: string;
 }
 
+// Solid strokes get drawn; dashed strokes and fill-only shapes fade in instead,
+// because pathLength would rescale their dash pattern.
+const SHAPES = "path, rect, circle, ellipse, line, polyline, polygon";
+const MAX_STAGGER_STEPS = 14;
+
+/**
+ * Draws the diagram stroke by stroke the first time it scrolls into view.
+ * The server render is the finished drawing: the effect only hides it when
+ * the diagram is still offscreen, so nothing visible ever blinks out.
+ */
+function useInkDraw() {
+  const ref = useRef<SVGSVGElement>(null);
+
+  useEffect(() => {
+    const svg = ref.current;
+    if (!svg) return;
+    if (globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const box = svg.getBoundingClientRect();
+    const alreadyVisible = box.bottom > 0 && box.top < globalThis.innerHeight && box.height > 0;
+    if (alreadyVisible) return;
+
+    let step = 0;
+    svg.querySelectorAll<SVGElement>(SHAPES).forEach((el) => {
+      const fadesOnly =
+        el.getAttribute("stroke") === "none" || el.hasAttribute("stroke-dasharray");
+      if (fadesOnly) {
+        el.classList.add("t-fade");
+        return;
+      }
+      el.setAttribute("pathLength", "1");
+      el.classList.add("t-stroke");
+      el.style.setProperty("--n", String(Math.min(step++, MAX_STAGGER_STEPS)));
+    });
+    svg.dataset.draw = "pending";
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        svg.dataset.draw = "done";
+        observer.disconnect();
+      },
+      { rootMargin: "0px 0px -15% 0px", threshold: 0 },
+    );
+    observer.observe(svg);
+    return () => observer.disconnect();
+  }, []);
+
+  return ref;
+}
+
 /**
  * Abstract, self-contained diagrams used instead of remote stock images.
  * They follow the theme tokens: the wrapper opts into the dark scope so the
@@ -23,14 +78,17 @@ export default function CaseVisual({
   label,
   className = "",
 }: CaseVisualProps) {
+  const svgRef = useInkDraw();
+
   return (
     <div className={`dark bg-panel text-primary ${className}`}>
       <svg
+        ref={svgRef}
         role="img"
         aria-label={label}
         viewBox="0 0 400 300"
         preserveAspectRatio="xMidYMid meet"
-        className="h-full w-full"
+        className="t-draw h-full w-full"
         fill="none"
         stroke="currentColor"
         strokeWidth="2"

@@ -81,7 +81,7 @@ export default async function ProfessionalExperience() {
               as="article"
               index={i % 2}
               key={exp.id}
-              className="flex flex-col justify-between gap-8 border-t-2 border-gray-900 dark:border-white pt-6"
+              className="t-rule [--rule-w:2px] [--rule-c:var(--color-gray-900)] dark:[--rule-c:var(--color-white)] flex flex-col justify-between gap-8 pt-6"
             >
               <div className="flex flex-col gap-3 md:gap-5">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">

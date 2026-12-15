@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { TECHNICAL_SKILLS } from "@/const/technical-skills.data";
 import SectionHeader from "./SectionHeader";
 import { getTranslations } from "next-intl/server";
@@ -37,7 +38,7 @@ export default async function TechnicalSkill() {
                             as="article"
                             index={i % 4}
                             key={skill.id}
-                            className="group flex flex-col gap-3 md:gap-5 border-t-2 border-gray-900 dark:border-white pt-5"
+                            className="t-rule t-cascade [--rule-w:2px] [--rule-c:var(--color-gray-900)] dark:[--rule-c:var(--color-white)] group flex flex-col gap-3 md:gap-5 pt-5"
                         >
                             <div className="flex items-center justify-between text-primary">
                                 <span className="ed-label">{String(i + 1).padStart(2, "0")}</span>
@@ -54,12 +55,15 @@ export default async function TechnicalSkill() {
                             </div>
 
                             <div className="flex flex-wrap gap-2 mt-auto pt-2">
-                                {skill.tags.map((tag) => {
+                                {skill.tags.map((tag, tagIndex) => {
                                     const tagData = item?.tags[tag.id];
+                                    // Chips follow the card in: 300ms after it, 40ms apart, capped at 6 steps.
+                                    const delay = 300 + Math.min(tagIndex, 6) * 40;
                                     return (
                                         <span
                                             key={tag.id}
-                                            className={`ed-chip ${tag.highlight ? "ed-chip-accent" : ""}`}
+                                            style={{ "--d": `${delay}ms` } as CSSProperties}
+                                            className={`t-item ed-chip ${tag.highlight ? "ed-chip-accent" : ""}`}
                                         >
                                             {tagData?.label ?? tag.id}
                                             {tag.highlight && tagData?.level ? (

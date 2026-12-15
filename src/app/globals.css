@@ -161,6 +161,62 @@ html {
   --ease-in-out: ease-in-out;
   --ease-bounce: cubic-bezier(0.34, 1.36, 0.64, 1);
   --distance-medium: 12px;
+  /* Ink drawing: rules and diagram strokes travel across the page, so they
+     accelerate and settle (ease-in-out) instead of snapping in. */
+  --duration-press: 120ms;
+  --duration-draw: 700ms;
+  --ease-draw: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Ink rule: a hairline drawn left to right when its container is revealed.
+   Set --rule-w / --rule-c on the element; it replaces a border-top. */
+.t-rule {
+  position: relative;
+}
+.t-rule::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: var(--rule-w, 1px);
+  background: var(--rule-c, currentColor);
+  transform-origin: left center;
+  transition: transform var(--duration-draw) var(--ease-draw);
+}
+
+/* Cascade: children marked .t-item enter one after another (delay via --d),
+   and .t-tick marks draw in like the section rules. */
+.t-tick {
+  transform-origin: left center;
+  transition: transform var(--duration-very-slow) var(--ease-draw) var(--d, 0ms);
+}
+.t-item {
+  transition:
+    opacity var(--duration-very-slow) var(--ease-smooth-out) var(--d, 0ms),
+    transform var(--duration-very-slow) var(--ease-smooth-out) var(--d, 0ms);
+}
+
+/* Diagram drawing: CaseVisual tags shapes with .t-stroke (pathLength="1")
+   or .t-fade and flips data-draw on its svg. Classes, not attribute
+   selectors: Chrome does not restyle descendants matched by [pathLength]
+   when the ancestor attribute changes. Transitions only run on "done", so
+   hiding is instant and only the drawing animates. */
+.t-draw .t-stroke {
+  stroke-dasharray: 1;
+}
+.t-draw[data-draw="pending"] .t-stroke {
+  stroke-dashoffset: 1;
+  fill-opacity: 0;
+}
+.t-draw[data-draw="pending"] .t-fade {
+  opacity: 0;
+}
+.t-draw[data-draw="done"] .t-stroke {
+  transition:
+    stroke-dashoffset var(--duration-draw) var(--ease-draw) calc(var(--n, 0) * 55ms),
+    fill-opacity var(--duration-very-slow) var(--ease-smooth-out) calc(var(--n, 0) * 55ms + 300ms);
+}
+.t-draw[data-draw="done"] .t-fade {
+  transition: opacity var(--duration-very-slow) var(--ease-smooth-out) 400ms;
 }
 
 /* Scroll reveal: hidden only when JS can run, so no-JS visitors still see content. */
@@ -179,12 +235,25 @@ html {
     transform: none;
     will-change: auto;
   }
+  .t-rule:not([data-revealed="true"])::before,
+  .t-cascade:not([data-revealed="true"]) .t-tick {
+    transform: scaleX(0);
+  }
+  .t-cascade:not([data-revealed="true"]) .t-item {
+    opacity: 0;
+    transform: translateY(var(--distance-medium));
+  }
 }
 
 /* Load / swap entrance, pure CSS (works before hydration). Stagger with --i. */
 .t-rise {
   animation: fade-in-up var(--duration-very-slow) var(--ease-smooth-out) both;
   animation-delay: calc(var(--i, 0) * var(--duration-stagger) * 2);
+}
+
+/* Route change: the new page fades in (see app/template.tsx). */
+.t-page {
+  animation: fade-in var(--duration-fast) var(--ease-smooth-out) both;
 }
 
 /* Success check: stroke-draw. pathLength="1" on the path avoids hardcoding the length. */
@@ -210,8 +279,16 @@ html {
     transition-delay: 0s !important;
     scroll-behavior: auto !important;
   }
-  .t-reveal {
-    opacity: 1 !important;
+  /* Reduced motion keeps the fade (it tells the reader something arrived)
+     but drops every movement: no lift, no drawing. */
+  .t-reveal,
+  .t-item {
+    transform: none !important;
+    transition-property: opacity !important;
+    transition-duration: var(--duration-fast) !important;
+  }
+  .t-rule::before,
+  .t-tick {
     transform: none !important;
   }
 }
@@ -251,17 +328,18 @@ html {
     font-weight: 600;
     font-size: 0.9375rem;
     transition:
-      background-color var(--duration-fast),
-      border-color var(--duration-fast),
-      transform var(--duration-fast) var(--ease-smooth-out);
+      background-color var(--duration-quick) ease,
+      border-color var(--duration-quick) ease,
+      transform var(--duration-press) var(--ease-smooth-out);
   }
-  .ed-btn:hover {
-    background: var(--primary-hover);
-    border-color: var(--primary-hover);
-    transform: translateY(-2px);
+  @media (hover: hover) and (pointer: fine) {
+    .ed-btn:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
   }
   .ed-btn:active {
-    transform: translateY(0);
+    transform: scale(0.97);
   }
   /* Secondary action: ink outline */
   .ed-btn-ghost {
@@ -276,18 +354,22 @@ html {
     font-weight: 600;
     font-size: 0.9375rem;
     transition:
-      background-color var(--duration-fast),
-      color var(--duration-fast),
-      transform var(--duration-fast) var(--ease-smooth-out);
+      background-color var(--duration-quick) ease,
+      color var(--duration-quick) ease,
+      transform var(--duration-press) var(--ease-smooth-out);
   }
-  .ed-btn-ghost:hover {
-    background: var(--color-gray-900);
-    color: var(--color-background-light);
-    transform: translateY(-2px);
+  @media (hover: hover) and (pointer: fine) {
+    .ed-btn-ghost:hover {
+      background: var(--color-gray-900);
+      color: var(--color-background-light);
+    }
+    .dark .ed-btn-ghost:hover {
+      background: var(--color-background-light);
+      color: var(--color-background-dark);
+    }
   }
-  .dark .ed-btn-ghost:hover {
-    background: var(--color-background-light);
-    color: var(--color-background-dark);
+  .ed-btn-ghost:active {
+    transform: scale(0.97);
   }
   /* Tag: hairline box, mono text */
   .ed-chip {

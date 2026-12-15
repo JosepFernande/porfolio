@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Reveal from "./Reveal";
 interface SectionHeaderProps {
     tag: string;
@@ -22,17 +23,28 @@ export default function SectionHeader({
     return (
         <Reveal
             as="header"
-            className={`grid grid-cols-1 gap-6 ${stacked ? "" : "lg:grid-cols-12 lg:gap-10 items-end"}`}
+            fade={false}
+            className={`t-cascade grid grid-cols-1 gap-6 ${stacked ? "" : "lg:grid-cols-12 lg:gap-10 items-end"}`}
         >
             <div className={`flex flex-col gap-5 ${stacked ? "" : "lg:col-span-7"}`}>
-                <p className="ed-label text-primary flex items-center gap-3">
+                <p
+                    style={{ "--d": "120ms" } as CSSProperties}
+                    className="t-item ed-label text-primary flex items-center gap-3"
+                >
                     {index ? <span aria-hidden="true">{index}</span> : null}
-                    {index ? <span aria-hidden="true" className="h-px w-10 bg-primary" /> : null}
+                    {index ? (
+                        <span
+                            aria-hidden="true"
+                            style={{ "--d": "240ms" } as CSSProperties}
+                            className="t-tick h-px w-10 bg-primary"
+                        />
+                    ) : null}
                     <span>{tag}</span>
                 </p>
                 <h2
                     id={titleId}
-                    className={`leading-[0.98] text-gray-900 dark:text-white ${
+                    style={{ "--d": "260ms" } as CSSProperties}
+                    className={`t-item leading-[0.98] text-gray-900 dark:text-white ${
                         stacked ? "text-4xl md:text-6xl" : "text-4xl md:text-6xl lg:text-7xl"
                     }`}
                 >
@@ -42,7 +54,8 @@ export default function SectionHeader({
             </div>
             {description ? (
                 <p
-                    className={`text-slate-600 dark:text-slate-300 text-base md:text-lg leading-relaxed ${
+                    style={{ "--d": "380ms" } as CSSProperties}
+                    className={`t-item text-slate-600 dark:text-slate-300 text-base md:text-lg leading-relaxed ${
                         stacked ? "" : "lg:col-span-5"
                     }`}
                 >
