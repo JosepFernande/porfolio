@@ -61,11 +61,22 @@ export async function POST(req: NextRequest) {
 
   log("contact.request.received");
 
-  // 1. Rate limiting
+  // 1. Rate limiting. Fails open: if the Redis store errors (bad credentials,
+  // deleted database, network), the message is still processed, because the
+  // honeypot, consent and schema checks below keep guarding the endpoint, while
+  // failing closed would take the contact form down with the store.
   if (ratelimiter) {
     const ip = getClientIp(req);
-    const { success, reset } = await ratelimiter.limit(ip);
-    if (!success) {
+    let verdict: Awaited<ReturnType<Ratelimit["limit"]>> | null = null;
+    try {
+      verdict = await ratelimiter.limit(ip);
+    } catch (err) {
+      log("contact.rate_limiter_unavailable", {
+        error: err instanceof Error ? err.message : "unknown",
+      });
+    }
+    if (verdict && !verdict.success) {
+      const { reset } = verdict;
       const retryAfterSeconds = Math.max(0, Math.ceil((reset - Date.now()) / 1000));
       log("contact.rate_limited", { ip });
       return NextResponse.json(
