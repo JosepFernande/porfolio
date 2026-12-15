@@ -14,16 +14,18 @@ import {
 } from "@/const/nav.data";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-import { usePathname } from "next/navigation";
+import { Link as LocaleLink, getPathname, usePathname } from "@/i18n/navigation";
+import type { Locale } from "@/i18n/config";
 import { cvHref } from "@/const/cv";
 
 export default function Navbar() {
   const t = useTranslations("Navbar");
   const locale = useLocale();
   const pathname = usePathname();
-  // Sections only exist on the home page; elsewhere anchors must point back to it.
+  // Sections only exist on the home page; elsewhere anchors must point back to
+  // the home of the current language (/ or /en). usePathname is locale-free.
   const isHome = pathname === "/";
-  const anchorBase = isHome ? "" : "/";
+  const anchorBase = isHome ? "" : getPathname({ href: "/", locale: locale as Locale });
   const cv = cvHref(locale);
   const [scrollHref, setActiveHref] = useState("#inicio");
   // No section is "current" away from the home page.
@@ -96,7 +98,7 @@ export default function Navbar() {
       </a>
       <header className="w-full border-b border-slate-200 dark:border-slate-700 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md sticky top-0 z-50">
         <div className="max-w-300 mx-auto px-6 md:px-10 h-16 flex items-center justify-between gap-6">
-          <Link
+          <LocaleLink
             href="/"
             className="flex items-baseline gap-2 text-gray-900 dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
@@ -108,7 +110,7 @@ export default function Navbar() {
             <span className="hidden sm:inline ed-label text-slate-600 dark:text-slate-300">
               Josep Fernández Ortega
             </span>
-          </Link>
+          </LocaleLink>
 
           <nav aria-label={t("ariaLabel")} className="hidden xl:flex items-center gap-7">
             {navEntries.map((entry) =>

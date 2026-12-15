@@ -6,7 +6,12 @@ import { expect, test } from "@playwright/test";
  * dark once the JS runtime loaded, so full page loads flashed white.
  */
 
-const PAGES = ["/", "/proyectos", "/politica-de-privacidad", "/terminos-de-servicio"];
+const PAGES = [
+  "/",
+  "/proyectos",
+  "/politica-de-privacidad",
+  "/terminos-de-servicio",
+];
 
 for (const path of PAGES) {
   test(`${path} is dark when <body> is first parsed`, async ({ page }) => {
@@ -30,17 +35,26 @@ for (const path of PAGES) {
   });
 }
 
-test("footer legal links navigate without a full page reload", async ({ page }) => {
-  await page.goto("/");
-  await page.evaluate(() => {
-    (window as unknown as { __sameDocument: boolean }).__sameDocument = true;
+test.describe("with a Spanish browser", () => {
+  test.use({ locale: "es-ES" });
+
+  test("footer legal links navigate without a full page reload", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page.evaluate(() => {
+      (window as unknown as { __sameDocument: boolean }).__sameDocument = true;
+    });
+
+    await page
+      .locator("footer")
+      .getByRole("link", { name: /privacidad|privacy/i })
+      .click();
+    await expect(page).toHaveURL(/\/politica-de-privacidad$/);
+
+    const sameDocument = await page.evaluate(
+      () => (window as unknown as { __sameDocument?: boolean }).__sameDocument,
+    );
+    expect(sameDocument).toBe(true);
   });
-
-  await page.locator("footer").getByRole("link", { name: /privacidad|privacy/i }).click();
-  await expect(page).toHaveURL(/\/politica-de-privacidad$/);
-
-  const sameDocument = await page.evaluate(
-    () => (window as unknown as { __sameDocument?: boolean }).__sameDocument,
-  );
-  expect(sameDocument).toBe(true);
 });

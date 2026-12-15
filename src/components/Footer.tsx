@@ -1,7 +1,7 @@
 "use client";
 import { ArrowUpward } from "@mui/icons-material";
 import { GitHubDark, GitHubLight, Gmail, LinkedIn } from "developer-icons";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import ThemeToggle from "./ThemeToggle";
 

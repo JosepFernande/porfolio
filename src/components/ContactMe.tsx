@@ -15,6 +15,7 @@ import {
 import { GitHubDark, GitHubLight, LinkedIn } from "developer-icons";
 
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import SectionHeader from "./SectionHeader";
 import Reveal from "./Reveal";
 import {
@@ -309,14 +310,14 @@ export default function ContactMe() {
                   >
                     {t.rich("consent", {
                       link: (chunks) => (
-                        <a
+                        <Link
                           href="/politica-de-privacidad"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-primary hover:underline font-semibold"
                         >
                           {chunks}
-                        </a>
+                        </Link>
                       ),
                     })}
                   </label>

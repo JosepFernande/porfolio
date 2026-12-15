@@ -1,3 +1,4 @@
+import { setRequestLocale } from "next-intl/server";
 import AboutMe from "@/components/AboutMe";
 import AppliedAI from "@/components/AppliedAI";
 import Certification from "@/components/Certification";
@@ -12,7 +13,10 @@ import WorkFlow from "@/components/WorkFlow";
 const SECTION =
   "t-rule py-12 md:py-16 [--rule-c:var(--color-slate-200)] dark:[--rule-c:var(--color-slate-700)]";
 
-export default function HomePage() {
+export default async function HomePage({
+  params,
+}: Readonly<{ params: Promise<{ locale: string }> }>) {
+  setRequestLocale((await params).locale);
   return (
     <main id="inicio" className="relative w-full min-h-screen">
       <div className="max-w-300 w-full mx-auto px-6 md:px-10">

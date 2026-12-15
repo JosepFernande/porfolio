@@ -1,18 +1,22 @@
 import type { Metadata } from "next";
-import { getLocale, getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import type { Locale } from "@/i18n/config";
+import { localizedMetadata } from "@/i18n/metadata";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("LegalTerms");
-  return {
-    title: t("metaTitle"),
-    description: t("metaDescription"),
-  };
+type PageProps = Readonly<{ params: Promise<{ locale: string }> }>;
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const locale = (await params).locale as Locale;
+  const t = await getTranslations({ locale, namespace: "LegalPrivacy" });
+  const title = t("metaTitle");
+  const description = t("metaDescription");
+  return { title, description, ...localizedMetadata("/politica-de-privacidad", locale, { title, description }) };
 }
 
-export default async function TermsPage() {
-  const locale = await getLocale();
+export default async function PrivacyPolicyPage({ params }: PageProps) {
+  const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations("LegalTerms");
+  const t = await getTranslations("LegalPrivacy");
 
   return (
     <main id="inicio" className="max-w-4xl w-full mx-auto px-6 py-16 md:py-24">

@@ -1,5 +1,5 @@
 import { ArrowForward } from "@mui/icons-material";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
 import CaseStudyList from "./CaseStudyList";
 import SectionHeader from "./SectionHeader";

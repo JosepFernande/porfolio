@@ -1,8 +1,12 @@
-import "./globals.css";
+import "../globals.css";
 import { Host_Grotesk, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import type { Metadata } from "next";
-import { NextIntlClientProvider } from "next-intl";
-import { getMessages, getLocale, getTranslations, setRequestLocale } from "next-intl/server";
+import { notFound } from "next/navigation";
+import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+import { routing } from "@/i18n/routing";
+import { localizedMetadata, SITE_URL } from "@/i18n/metadata";
+import type { Locale } from "@/i18n/config";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Analytics } from "@vercel/analytics/next"
@@ -24,12 +28,22 @@ const jetbrains = JetBrains_Mono({
   variable: "--font-jetbrains",
 });
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("Layout.metadata");
-  const locale = await getLocale();
+type LayoutProps = Readonly<{
+  children: React.ReactNode;
+  params: Promise<{ locale: string }>;
+}>;
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({ params }: LayoutProps): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+  const t = await getTranslations({ locale, namespace: "Layout.metadata" });
 
   return {
-    metadataBase: new URL("https://fernandezjosep.dev"),
+    metadataBase: new URL(SITE_URL),
     title: {
       default: t("title"),
       template: t("titleTemplate"),
@@ -39,22 +53,10 @@ export async function generateMetadata(): Promise<Metadata> {
     authors: [{ name: "Josep Fernández Ortega" }],
     creator: "Josep Fernández Ortega",
     publisher: "Josep Fernández Ortega",
-    alternates: {
-      canonical: "/",
-    },
-    openGraph: {
-      type: "website",
-      locale: locale === "es" ? "es_ES" : "en_US",
-      url: "https://fernandezjosep.dev",
-      siteName: "Josep Fernández Ortega Portfolio",
+    ...localizedMetadata("/", locale as Locale, {
       title: t("title"),
       description: t("description"),
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: t("title"),
-      description: t("description"),
-    },
+    }),
     robots: {
       index: true,
       follow: true,
@@ -62,10 +64,9 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
-  const locale = await getLocale();
+export default async function RootLayout({ children, params }: LayoutProps) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const messages = await getMessages();
 
